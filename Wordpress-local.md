@@ -1,4 +1,4 @@
-#Set up a local Wordpress development environment
+Set up a local Wordpress development environment
 
 ##On the server
 
