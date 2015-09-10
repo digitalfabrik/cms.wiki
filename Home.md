@@ -1,1 +1,1 @@
-Welcome to the refugee_assistance-cms wiki!
+See the sidebar on the right for the different wiki pages
