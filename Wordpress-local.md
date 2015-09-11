@@ -2,7 +2,7 @@ Set up a local Wordpress development environment
 
 ##On the server
 
-1. `mysqldump -u root wordpress > wordpress.sql`
+1. Dump the database contents: `mysqldump -u root wordpress > wordpress.sql`
 
 ##Locally
 
@@ -14,7 +14,7 @@ Set up a local Wordpress development environment
   3. `create user 'wordpress'@'localhost' identified by 'the-password';`
   4. `grant all privileges on wordpress.* to wordpress@localhost;`
 4. Load the database contents: `mysql -u root wordpress < wordpress.sql`
-5. Clone this repository into `/xampp/htdocs/refugee-assistance-cms`
-6. Replace the contents of `/xampp/htdocs/index.php` with `<?php require_once(__DIR__ . '/refugee_assistance-cms/index.php');`
+5. Replace the site url: `mysql -u root wordpress -e 'update wp_options set option_value = 'http://localhost/refugee-assistance-cms' where option_name = "home" or option_name = "siteurl";'`
+6. Clone this repository into `/xampp/htdocs/refugee-assistance-cms`
 
-Finally, start Apache in your XAMPP control panel and open `localhost` in your browser to view the site.
+Finally, start Apache in your XAMPP control panel and open `localhost/refugee-assistance-cms` in your browser to view the site.
