@@ -17,4 +17,4 @@ Set up a local Wordpress development environment
 5. Replace the site url: `mysql -u root wordpress -e "update wp_options set option_value = 'http://localhost/wordpress' where option_name = 'home' or option_name = 'siteurl';"`
 6. Clone this repository into `/xampp/htdocs/wordpress`: `git clone https://github.com/Meash/refugee_assistance-cms.git wordpress`
 
-Finally, start Apache in your XAMPP control panel and open `localhost/refugee-assistance-cms` in your browser to view the site.
+Finally, start Apache in your XAMPP control panel and open `localhost/wordpress` in your browser to view the site.
