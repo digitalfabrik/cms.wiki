@@ -14,7 +14,7 @@ Set up a local Wordpress development environment
   3. `create user 'wordpress'@'localhost' identified by 'the-password';`
   4. `grant all privileges on wordpress.* to wordpress@localhost;`
 4. Load the database contents: `mysql -u root wordpress < wordpress.sql`
-5. Replace the site url: `mysql -u root wordpress -e 'update wp_options set option_value = 'http://localhost/refugee-assistance-cms' where option_name = "home" or option_name = "siteurl";'`
-6. Clone this repository into `/xampp/htdocs/refugee-assistance-cms`
+5. Replace the site url: `mysql -u root wordpress -e "update wp_options set option_value = 'http://localhost/wordpress' where option_name = 'home' or option_name = 'siteurl';"`
+6. Clone this repository into `/xampp/htdocs/wordpress`: `git clone https://github.com/Meash/refugee_assistance-cms.git wordpress`
 
 Finally, start Apache in your XAMPP control panel and open `localhost/refugee-assistance-cms` in your browser to view the site.
