@@ -1,6 +1,6 @@
 Upload local database changes and put them into version control
 
-# Prerequisites
+## Prerequisites
 1. Install the wp-sync-db plugin on the server
   1. `cd wp-content/plugins`
   2. `git clone https://github.com/afragen/github-updater.git`
@@ -10,12 +10,12 @@ Upload local database changes and put them into version control
 2. Allow pushing to the server: Go to Tools > Migrate DB > Settings and select the push option
 3. Install the wp-sync-db plugin locally
 
-# Syncing the database
+## Syncing the database
 1. On the server, go to Tools > Migrate DB and copy the link to push to the server
 2. On the local client (network admin), go to Settings > Migrate DB, select Push and paste the link
 3. Press Push
 
-# Version Control
+## Version Control
 Since database values on the client might be different from the server, only commit from the server.
 Thus, always sync the database first, then commit.
 
