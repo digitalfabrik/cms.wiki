@@ -15,7 +15,8 @@ Set up a local Wordpress development environment
   4. `grant all privileges on wordpress.* to wordpress@localhost;`
 4. Load the database contents: `mysql -u root wordpress < wordpress.sql`
 5. Replace the site url: `mysql -u root wordpress -e "update wp_options set option_value = 'http://localhost/wordpress' where option_name = 'home' or option_name = 'siteurl';"`
-6. Clone this repository into `/xampp/htdocs/wordpress`: `git clone https://github.com/Meash/refugee_assistance-cms.git wordpress`
-7. In the wp-config.php, adjust the multisite domain: change `define('DOMAIN_CURRENT_SITE', 'vmkrcmar21.informatik.tu-muenchen.de');` to `define('DOMAIN_CURRENT_SITE', 'localhost');`
+6. Replace the blog domains: `mysql -u root wordpress -e "update wp_blogs set domain = 'localhost';`
+7. Clone this repository into `/xampp/htdocs/wordpress`: `git clone https://github.com/Meash/refugee_assistance-cms.git wordpress`
+8. In the wp-config.php, adjust the multisite domain: change `define('DOMAIN_CURRENT_SITE', 'vmkrcmar21.informatik.tu-muenchen.de');` to `define('DOMAIN_CURRENT_SITE', 'localhost');`
 
 Finally, start Apache in your XAMPP control panel and open `localhost/wordpress` in your browser to view the site.
