@@ -5,5 +5,12 @@ Konzepte zur massiven Skalierung (massiv = hunderte Kommunen pro Monat)
 
 **Lösung**: Pagination
 
-## Issue Tracking
+## Verwaltung von Bugs und Feature Requests
 **Herausforderung**: Verschiedene {Städte, Personen, Sprachen, Geräte, App Versionen} - jede Kombination kann andere Issues haben. Wir müssen sie organisiert und übersichtlich halten.
+
+## Erarbeitung von Inhalt
+**Herausforderung**: Alle Inhalte in verschiedenen Sprachen zu erarbeiten und einzutragen ist aufwändig.
+
+**Lösung**: Datenübernahme anderer Städte - bis auf Stadt-spezifische Details ist der Aufbau und Inhalt vieler Inhalte austauschbar.
+
+**Lösung**: Benutzer-führende Dateneingabe, in der man nacheinander nach der Eingabe von Stadt-Details gefragt wird, ohne alles komplett neu zu schreiben.
