@@ -16,10 +16,14 @@ Upload local database changes and put them into version control
 2. On the local client (network admin), go to Settings > Migrate DB, select Push and paste the link
 3. Press `Migrate DB`
 
-## Version Control
-Since database values on the client might be different from the server, only commit from the server.
-Thus, always sync the database first, then commit.
-
+## Database Version Control
 1. Go to the wordpress root: `cd /var/www/html/wordpress`
 2. Create a database dump: `mysqldump -u root wordpress > database.sql`
 3. Add and commit: `git add database.sql`, `git commit`
+
+### Uploading the local database to the server
+NOTE: Writing local database contents to the production server is potentially dangerous (test pages, different/faulty configuration).
+Only do so if you really have to.
+
+Since database values on the client might be different from the server, only commit from the server.
+Thus, always sync the database first - replacing local phrases -, then commit.
