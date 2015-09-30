@@ -1,10 +1,10 @@
 Set up a local Wordpress development environment
 
-##On the server
+## On the server
 
 1. Dump the database contents: `mysqldump -u root wordpress > wordpress.sql`
 
-##Locally
+## Locally
 
 1. Download the `wordpress.sql` dump via SFTP (we'll need that later)
 2. Install [xampp](https://www.apachefriends.org/de/download.html) - select Apache, PHP and MySQL for the installation
@@ -21,5 +21,5 @@ Set up a local Wordpress development environment
 
 Finally, start Apache in your XAMPP control panel and open `localhost/wordpress` in your browser to view the site.
 
-###Database Synchronization and Version Control
-For continuous database updates from the server, check out the Wiki on [Database Synchronization and Version Control](https://github.com/Meash/refugee_assistance-cms/wiki/Database-synchronization-and-Version-Control)
+### Continuous Database Synchronization
+For continuous database updates from or to the server, check out the Wiki on [Database Synchronization](https://github.com/Meash/refugee_assistance-cms/wiki/Database-Synchronization)
