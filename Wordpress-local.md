@@ -20,3 +20,6 @@ Set up a local Wordpress development environment
 8. In the wp-config.php, adjust the multisite domain: change `define('DOMAIN_CURRENT_SITE', 'vmkrcmar21.informatik.tu-muenchen.de');` to `define('DOMAIN_CURRENT_SITE', 'localhost');`
 
 Finally, start Apache in your XAMPP control panel and open `localhost/wordpress` in your browser to view the site.
+
+###Database Synchronization and Version Control
+For continuous database updates from the server, check out the Wiki on [Database Synchronization and Version Control](https://github.com/Meash/refugee_assistance-cms/wiki/Database-synchronization-and-Version-Control)
