@@ -25,8 +25,8 @@ Go to http://localhost/wordpress/wp-admin and use your login from the livesystem
 If you can't access `/wordpress` or you are being redirected to the production server, check the following:
 
 1. The multisite-domain in the wp-config.php must point to localhost: `define('DOMAIN_CURRENT_SITE', 'localhost');`
-2. The site url most point to localhost: `mysql -u root wordpress -e "select option_value from wp_options where option_name = 'home' or option_name = 'siteurl'; # should return 'http://localhost/wordpress'"`
-3. The blog domains must point to localhost: `mysql -u root wordpress -e "select domain from wp_blogs where domain != 'localhost'; # should give no results"`
+2. The site url most point to localhost: `mysql -u root wordpress -e "select option_value from wp_options where option_name = 'home' or option_name = 'siteurl';"` should return 'http://localhost/wordpress'
+3. The blog domains must point to localhost: `mysql -u root wordpress -e "select domain from wp_blogs where domain != 'localhost';"` should give no results
 
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
 
