@@ -7,8 +7,8 @@ Set up a local Wordpress development environment
   2. Do the same for the [wp-sync-db zip](https://github.com/wp-sync-db/wp-sync-db/releases)
 3. Pull the server database
   1. Go to Tools > Migrate DB. Select `Pull` 
-  2. Copy-Paste the server key `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress
-     3AZRH1ir7Nasr6r3Kv57NUuCnqyV8+0Z` (there should be a newline after the url)
+  2. Copy-Paste the server key `https://vmkrcmar21.informatik.tu-muenchen.de/wordpress
+q5ejdVVKW4xUl3fj5EkGvstg2qqveC1v` (there should be a newline after the url)
   3. Add Row: `vmkrcmar21.informatik.tu-muenchen.de` -> `localhost`
   4. Press `Migrate DB`
 4. Pull the server files
