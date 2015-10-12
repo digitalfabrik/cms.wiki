@@ -13,9 +13,12 @@ Konzepte zur massiven Skalierung (massiv = hunderte Kommunen pro Monat)
 ## Erarbeitung von Inhalt
 **Herausforderung**: Alle Inhalte in verschiedenen Sprachen zu erarbeiten und einzutragen ist aufwändig.
 
-**Lösung**: Datenübernahme anderer Städte - bis auf Stadt-spezifische Details ist der Aufbau und Inhalt vieler Inhalte austauschbar.
+**Lösung**: Datenübernahme anderer Städte: bis auf Stadt-spezifische Details ist der Aufbau und Inhalt vieler Inhalte austauschbar.
 
 **Lösung**: Benutzer-führende Dateneingabe, in der man nacheinander nach der Eingabe von Stadt-Details gefragt wird, ohne alles komplett neu zu schreiben.
+
+## Globale Inhalte
+**Herausforderung**: Es gibt Inhalte, die gelten auf einer deutschlandweiten Ebene. Diese können sich ändern und müssen upgedatet werden. Einzelne Städte haben nicht zwingend Interesse, zusätzlich globale Inhalte zu pflegen.
 
 ## Wunsch nach privaten Instanzen
 
