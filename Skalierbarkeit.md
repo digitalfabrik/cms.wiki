@@ -36,3 +36,4 @@ Konzepte zur massiven Skalierung (massiv = hunderte Kommunen pro Monat)
 ### Datenbank
 **Herausforderung**: Ein Pull vom Livesystem, um die lokale Datenbank anzupassen dauert jetzt schon mehrere Minuten. Mit noch mehr Städten wird diese Last weiter steigen.
 
+**Lösung**: Aufbauend auf der database.sql ein search-replace und diese ausführen. Damit vermeidet man zumindest den schleppenden Netzverkehr.
