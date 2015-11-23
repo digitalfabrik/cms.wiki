@@ -2,21 +2,16 @@ Set up a local Wordpress development environment
 
 ## Initial Installation
 1. Install WordPress locally in a folder called `wordpress` below your web-root ([Ubuntu Tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-14-04), on Windows use e.g. [XAMPP](http://premium.wpmudev.org/blog/how-to-install-wordpress-locally-for-pcwindows-with-xampp/)) (don't worry about the settings, they will get overwritten anyway. You also don't need to setup multisite, the simplest installation is enough).
-2. Install the plugin [wp-sync-db](https://github.com/wp-sync-db/wp-sync-db#installation)
-  1. Download the latest [github-updater zip](https://github.com/afragen/github-updater/releases), extract it to the `wp-content/plugins` directory and activate it in your WordPress Plugins
-  2. Do the same for the [wp-sync-db zip](https://github.com/wp-sync-db/wp-sync-db/releases)
-3. Pull the server database
-  1. Go to Tools > Migrate DB. Select `Pull` 
-  2. Copy-Paste the server key `https://vmkrcmar21.informatik.tu-muenchen.de/wordpress
-q5ejdVVKW4xUl3fj5EkGvstg2qqveC1v` (there should be a newline after the url)
-  3. Add Row: `vmkrcmar21.informatik.tu-muenchen.de` -> `localhost`
-  4. Press `Migrate DB`
-4. Pull the server files
+2. Init the database
+  1. Open the `database.sql` file
+  2. Replace all `vmkrcmar21.informatik.tu-muenchen.de` with `localhost` and `/var/www/html/wordpress` with `/your/path/to/wordpress`
+  4. Run the file: `mysql wordpress < database.sql`
+3. Pull the server files
   1. In your wordpress directory, execute `git init`
   2. `git remote add origin git@github.com:Meash/refugee_assistance-cms.git`
   3. `git fetch`
   4. `git reset --hard origin/master`
-5. Fix the multisite domain: Open your wp-config.php file, find the line that says `define('DOMAIN_CURRENT_SITE', 'vmkrcmar21.informatik.tu-muenchen.de');` and change it to `define('DOMAIN_CURRENT_SITE', 'localhost');`.
+4. Adjust the database credentials: Open your `config.ini` file and change the database user/password to your local settings.
 
 Go to http://localhost/wordpress/wp-admin and use your login from the livesystem.
 
@@ -37,5 +32,4 @@ The server automatically pulls code pushed to the `master` branch.
 
 Do NOT push your database to the server.
 Generally, do all the configuration work on the server (i.e. plugin activiation, adding network sites, ...) and only develop code on your client.
-Altered database contents on the server should be `mysqldump`ed to the `database.sql` file. (Rationale: Find-Replace for the domains isn't perfect and error-prone. The server database must remain stable.)
 For database updates from the server, check out the Wiki on [Database Synchronization](https://github.com/Meash/refugee_assistance-cms/wiki/Database-Synchronization)
