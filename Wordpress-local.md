@@ -22,7 +22,7 @@ If you can't access `/wordpress` or you are being redirected to the production s
 1. The multisite-domain in the wp-config.php must point to localhost: `define('DOMAIN_CURRENT_SITE', 'localhost');`
 2. The site url most point to localhost: `mysql -u root wordpress -e "select option_value from wp_options where option_name = 'home' or option_name = 'siteurl';"` should return 'http://localhost/wordpress'
 3. The blog domains must point to localhost: `mysql -u root wordpress -e "select domain from wp_blogs where domain != 'localhost';"` should give no results
-
+4. If you install Wordpress into a differently named folder, replace the path entries in the wp_blogs table with your folder name.
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
 
 
