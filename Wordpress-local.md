@@ -1,19 +1,29 @@
 Set up a local Wordpress development environment
 
 ## Initial Installation
-1. Install WordPress locally in a folder called `wordpress` below your web-root ([Ubuntu Tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-14-04), on Windows use e.g. [XAMPP](http://premium.wpmudev.org/blog/how-to-install-wordpress-locally-for-pcwindows-with-xampp/)) (don't worry about the settings, they will get overwritten anyway. You also don't need to setup multisite, the simplest installation is enough).
-2. Init the database
+1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-14-04), on Windows use e.g. [XAMPP](http://premium.wpmudev.org/blog/how-to-install-wordpress-locally-for-pcwindows-with-xampp/)
+2. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git`
+3. Init the database
   1. Open the `database.sql` file
-  2. Replace all `vmkrcmar21.informatik.tu-muenchen.de` with `localhost` and `/var/www/html/wordpress` with `/your/path/to/wordpress`
+  2. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress`
+  3. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
   4. Run the file: `mysql wordpress < database.sql`
-3. Pull the server files
-  1. In your wordpress directory, execute `git init`
-  2. `git remote add origin git@github.com:Meash/refugee_assistance-cms.git`
-  3. `git fetch`
-  4. `git reset --hard origin/master`
-4. Adjust the database credentials: Open your `config.ini` file and change the database user/password to your local settings.
 
-Go to http://localhost/wordpress/wp-admin and use your login from the livesystem.
+Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
+
+
+### Sites and Users
+After initializing the database, several sites and users exist to work with.
+
+Password for all users: `test`
+* **Superuser**: superuser
+* **Augsburg**: augsburgmanager, augsburgtrustedorga, augsburgorga
+* **Bad Tölz**: badtoelzmanager, badtoelztrustedorga, badtoelzorga
+* **Deutschland Template**: templatemanager
+
+Database: user wordpress, pass p4ssw0rd
+
+Note: there might be inconsistencies in the database, please resolve them or create an issue if you find any.
 
 
 ### Troubleshooting
@@ -26,12 +36,3 @@ If you can't access `/wordpress` or you are being redirected to the production s
 5. "AllowOverride" should be set to "All" for your Wordpress directory in your Apache configuration file.
 
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
-
-
-### Syncing with the server
-For synchronising the code, use `git pull` and `push`.
-The server automatically pulls code pushed to the `master` branch.
-
-Do NOT push your database to the server.
-Generally, do all the configuration work on the server (i.e. plugin activiation, adding network sites, ...) and only develop code on your client.
-For database updates from the server, check out the Wiki on [Database Synchronization](https://github.com/Meash/refugee_assistance-cms/wiki/Database-Synchronization)
