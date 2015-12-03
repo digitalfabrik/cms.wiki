@@ -2,7 +2,7 @@ Set up a local Wordpress development environment
 
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
-2. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git`
+2. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git wordpress`
 3. Init the database
   1. Open the `database.sql` file
   2. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress` (e.g. `/var/www/html/wordpress`)
