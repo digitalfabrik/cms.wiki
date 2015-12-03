@@ -5,7 +5,7 @@ Set up a local Wordpress development environment
 2. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git`
 3. Init the database
   1. Open the `database.sql` file
-  2. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress`
+  2. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress` (e.g. `/var/www/html/wordpress`)
   3. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
   4. Run the file: `mysql wordpress < database.sql`
 
