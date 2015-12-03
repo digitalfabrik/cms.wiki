@@ -1,4 +1,3 @@
-## Setting up a new instance with duplication
 1. Go to My Sites > Network Admin > Duplication
 2. Select either `deutschland` to copy the contents from the master template or `empty` to create an empty instance (that has a ready-to-use configuration)
 3. Enter the details
