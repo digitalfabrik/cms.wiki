@@ -12,7 +12,7 @@ Set up a local Wordpress development environment
   6. Run the file: `mysql wordpress < database.sql`
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
-
+If you are experiencing any problems, check [Troubleshooting](https://github.com/Integreat/cms/wiki/Wordpress-local/#troubleshooting) section below
 
 ### Sites and Users
 After initializing the database, several sites and users exist to work with.
@@ -36,5 +36,6 @@ If you can't access `/wordpress` or you are being redirected to the production s
 3. The blog domains must point to localhost: `mysql -u root wordpress -e "select domain from wp_blogs where domain != 'localhost';"` should give no results
 4. If you install Wordpress into a differently named folder, replace the path entries in the wp_blogs table with your folder name.
 5. "AllowOverride" should be set to "All" for your Wordpress directory in your Apache configuration file.
+6. Also, check `/var/log/apache/error.log` for any errors (if you are on linux)
 
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
