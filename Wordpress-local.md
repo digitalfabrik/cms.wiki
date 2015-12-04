@@ -12,6 +12,7 @@ Set up a local Wordpress development environment
   6. Run the file: `mysql wordpress < database.sql`
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
+
 If you are experiencing any problems, check [Troubleshooting](https://github.com/Integreat/cms/wiki/Wordpress-local/#troubleshooting) section below
 
 ### Sites and Users
