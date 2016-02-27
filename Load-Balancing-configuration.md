@@ -3,6 +3,8 @@ The following apache config files describe a possible load balancing setup with 
 
 The load balancing functionality is achieved with mod_proxy_balancer and additional PHP servers (server1.integreat-app.de, serverX.integreat-app.de, etc).
 
+Additional performance improvements can be achieved by caching HTML on the proxy server.
+
 # Proxy / Load Balancer
 ## /etc/apache2/sites-enabled/virtualhost.conf
 
