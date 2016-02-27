@@ -35,6 +35,7 @@ The load balancing functionality is achieved with mod_proxy_balancer and additio
     </VirtualHost>
 ## /etc/apache2/sites-enabled/rewrite-rules.conf
     <Directory /var/www>
+        #the following section is identical to the .htaccess file of wordpress
         RewriteEngine On
         RewriteBase /wordpress_test/
         RewriteRule ^index\.php$ - [L]
