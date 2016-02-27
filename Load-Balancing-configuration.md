@@ -1,14 +1,14 @@
 # Proxy / Load Balancer
 ## /etc/apache2/sites-enabled/virtualhost.conf
 
-`<VirtualHost *:80>
+`\<VirtualHost *:80\>
         ServerName cms-test.integreat-app.de
         DocumentRoot /var/www/redirect
 
         ProxyPass /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
         ProxyPassReverse /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
 
-</VirtualHost>
+\</VirtualHost\>
 
 <Virtualhost *:443>
         ServerName cms-test.integreat-app.de
