@@ -13,6 +13,11 @@ The load balancing functionality is achieved with mod_proxy_balancer and additio
         ProxyPass /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
         ProxyPassReverse /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
 
+        #Always redirect to HTTPS, but not for .well-known which is required for webroot certificate retrieval from Let's Encrypt
+        RewriteEngine on
+
+        RewriteCond %{REQUEST_URI} !^\/\.well-known\/
+        RewriteRule (.*) https://%{HTTP_HOST}$1 [L,R=301]
     </VirtualHost>
 
     <Virtualhost *:443>
