@@ -75,3 +75,6 @@ The load balancing functionality is achieved with mod_proxy_balancer and additio
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
+
+# Required Wordpress configuration
+The wp_blogs and wp_X_options site_url and site_home entries need to correspond to the proxy server domain. If HTTPS is enabled, some additional configuration is required (to be discussed).
