@@ -1,3 +1,8 @@
+# Description
+The following apache config files describe a possible load balancing setup with mod_proxy. The main problem is the automatic redirect of Wordpress to the original site_url. This behaviour can only be suppressed with disabling this feature (Wordpress Core) or manipulating the HTTP Host Header. The PHP server therefore changes the Host Header from its own name to the site domain expected by Wordpress.
+
+The load balancing functionality is achieved with mod_proxy_balancer and additional PHP servers (server1.integreat-app.de, serverX.integreat-app.de, etc).
+
 # Proxy / Load Balancer
 ## /etc/apache2/sites-enabled/virtualhost.conf
 
