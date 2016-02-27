@@ -52,7 +52,7 @@
                 Deny from all
         </Files>
 
-   </Directory>`
+    </Directory>
 
 # PHP Server
 ## /etc/apache/sites-enabled/virtualhost.conf
@@ -69,4 +69,4 @@
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
-    </VirtualHost>`
+    </VirtualHost>
