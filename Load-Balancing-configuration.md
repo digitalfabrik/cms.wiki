@@ -5,6 +5,8 @@ The load balancing functionality is achieved with mod_proxy_balancer and additio
 
 Additional performance improvements can be achieved by caching HTML on the proxy server.
 
+Potentially subdomains for every city could also be supported if mod_headers is used to manipulate the GET path.
+
 # Proxy / Load Balancer
 ## /etc/apache2/sites-enabled/virtualhost.conf
 
