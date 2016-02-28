@@ -7,7 +7,7 @@ Additional performance improvements can be achieved by caching HTML on the proxy
 
 Potentially subdomains for every city could also be supported if mod_headers is used to manipulate the GET path for each city subdomain.
 
-Problem: the connection between the proxy and the load balancer is not encrypted. Therefore all resource links are http://. The ssl virtualhost on the load balancer should redirect to a ssl virtualhost on the PHP server as well.
+Problem: the connection between the proxy and the load balancer is not encrypted. Therefore all resource links are http://. The ssl virtualhost on the load balancer should redirect to a ssl virtualhost on the PHP server as well. Or use mod_substitute to change all URLs from http://cms-test.integreat-app.de to https://cms-test.integreat-app.de
 
 # Proxy / Load Balancer
 ## /etc/apache2/sites-enabled/virtualhost.conf
