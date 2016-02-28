@@ -79,7 +79,8 @@ Potentially subdomains for every city could also be supported if mod_headers is 
                 AllowOverride All
                 Options -Indexes
         </Directory>
-
+        
+        #Changes the Host header field. This prevents wordpress vom redirecting to the site_url
         RequestHeader edit Host server1.integreat-app.de cms-test.integreat-app.de
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
