@@ -4,7 +4,8 @@ Set up a local Wordpress development environment
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
 2. Also make sure to install composer: https://getcomposer.org/download/
 3. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git wordpress`
-4. Init the database
+4. Install the dependencies: `composer install`
+5. Init the database
   1. Create the database `wordpress`: `mysql -e "create database wordpress";`
   2. Create a user `wordpress` for your database: `mysql -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -e "FLUSH PRIVILEGES;"`
   3. Open the `database.sql` file
