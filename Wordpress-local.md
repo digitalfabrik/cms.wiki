@@ -41,3 +41,6 @@ If you can't access `/wordpress` or you are being redirected to the production s
 6. Also, check `/var/log/apache/error.log` for any errors (if you are on linux)
 
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
+
+#### Composer Error: The openssl extension is missing
+Make sure that you specified the right PHP executable (e.g. with XAMPP, the on in `../xampp/php` will be used) and that openssl is turned on in the `php.ini`.
