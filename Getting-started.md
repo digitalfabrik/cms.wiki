@@ -12,6 +12,7 @@ Set up a local Wordpress development environment
   4. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress` (e.g. `/var/www/html/wordpress`)
   5. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
   6. Run the file: `mysql wordpress < database.sql`
+6. In your browser, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as WordPress plugin activation
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
