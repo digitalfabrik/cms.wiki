@@ -5,3 +5,5 @@ Instead, we write our own plugins and themes to adapt third-party functionality 
 Using Hooks and the filters in WordPress, this should work in all cases.
 
 Rationale: When updating WordPress/Themes/Plugins, any files that are updated will be overwritten with the new content which would undo all of our changes.
+
+However currently some changes to the core and plugins are necessary. See [[Updating Wordpress and Plugins]].
