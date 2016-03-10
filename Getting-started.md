@@ -2,7 +2,7 @@ Set up a local Wordpress development environment
 
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
-2. Also make sure to install composer: https://getcomposer.org/download/
+2. Also make sure to install composer: https://getcomposer.org/download/. If you run Linux, see the Troubleshooting section regarding the `COMPOSER_HOME` variable
 3. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git wordpress`
 4. Init the database
   1. Create the database `wordpress`: `mysql -e "CREATE DATABASE wordpress;"`
@@ -43,5 +43,11 @@ If you can't access `/wordpress` or you are being redirected to the production s
 
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
 
+#### The HOME or COMPOSER_HOME environment variable must be set for composer to run correctly
+On Linux you'll have to set the `COMPOSER_HOME=false` for the apache-user www-data: add the following to `/etc/apache2/envvar`: 
+
+    ##Disable composer home.
+    ##This avoids errors where the COMPOSER_HOME and HOME are not set. Which does not work since www-data does not have a home directory.
+    export COMPOSER_HOME=false
 #### Composer Error: The openssl extension is missing
 Make sure that you specified the right PHP executable (e.g. with XAMPP, the on in `../xampp/php` will be used) and that openssl is turned on in the `php.ini`.
