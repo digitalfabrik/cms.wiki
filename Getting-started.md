@@ -3,13 +3,12 @@ Set up a local Wordpress development environment
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
 2. Also make sure to install composer: https://getcomposer.org/download/. If you run Linux, see the Troubleshooting section regarding the `COMPOSER_HOME` variable
-1. asdf
-2a. For Linux users:
-2b. run 
+  1. For Linux users:
+  2. run 
     $ composer.phar install
-2c. Get PATH variable of Apache User 
+  3. Get PATH variable of Apache User 
     $ sudo -u www-data printenv PATH)
-2d. Add the following lines to /etc/apache2/envvars
+  4. Add the following lines to /etc/apache2/envvars
     export COMPOSER_HOME=false
     export PATH=[Result of 2c]:/path/to/your/wordpress
 3c. Add the following lines to /et
