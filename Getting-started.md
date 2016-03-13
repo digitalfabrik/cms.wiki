@@ -3,6 +3,7 @@ Set up a local Wordpress development environment
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
 2. Also make sure to install composer: https://getcomposer.org/download/. If you run Linux, see the Troubleshooting section regarding the `COMPOSER_HOME` variable
+1. asdf
 2a. For Linux users:
 2b. run 
     $ composer.phar install
