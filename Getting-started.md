@@ -7,10 +7,13 @@ Set up a local Wordpress development environment
   2. run 
      `$ composer.phar install`
   3. Get PATH variable of Apache User 
-      `$ sudo -u www-data printenv PATH)`
+      `$ sudo -u www-data printenv PATH`
   4. Add the following lines to /etc/apache2/envvars
-      `export COMPOSER_HOME=false
-      export PATH=[Result of 2c]:/path/to/your/wordpress`
+
+      export COMPOSER_HOME=false
+
+      export PATH=[Result of iii]:/path/to/your/wordpress
+
 3. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git wordpress`
 4. Init the database
   1. Create the database `wordpress`: `mysql -e "CREATE DATABASE wordpress;"`
