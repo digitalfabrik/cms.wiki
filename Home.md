@@ -1,10 +1,10 @@
 # Contents
 
-[[Getting started]]<br>
-[[Load Balancing configuration]]<br>
-[[Modification of third party code]]<br>
+[[Getting started]] - Initial Setup <br>
+[[Load Balancing configuration]] - Adjust the redirect settings<br>
+[[Modification of third party code]] - Coding Guidelines<br>
 [[Set up a new instance]]<br>
-[[Skalierbarkeit]]<br>
-[[Testing]]<br>
+[[Scalability]]<br>
+[[Testing]] - Everything about testing your code.<br>
 [[Updating Wordpress and Plugins]]<br>
-[[WPML Besonderheiten]]
+[[WPML Features]] - 
