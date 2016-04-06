@@ -8,7 +8,7 @@ Added a call to a revisionary function called `page_has_pending_revision()` to `
 
 # Revisionary
 
-There are several changes to revisionary. It is necessary 
+There are several changes to revisionary. Consult "diff". (more to come)
 
 # WPML
 
