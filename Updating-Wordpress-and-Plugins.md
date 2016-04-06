@@ -4,4 +4,12 @@ This is a guide for updating the Wordpress core and "official" plugins.
 
 # Tree View
 
+Added a call to a revisionary function called `page_has_pending_revision()` to function.php line ~1488 to flag pending revision.
+
 # Revisionary
+
+There are several changes to revisionary. It is necessary 
+
+# WPML
+
+Replace the original WMPL flags with our own in `wp-content/plugins/sitepress-multilingual-cms/res/flags`
