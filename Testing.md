@@ -121,11 +121,11 @@ Now that we finally decided on where to store the file and how its name should b
 
 For the test case, we need to create a class a name equal to the filename. Furthermore, that class has to extend the `PHPUnit_Framework_TestCase`.
 
-`class my-new-pluginTest extends PHPUnit_Framework_TestCase{`
-   	`public function testTrueIsTrue() {`
-      		`$this->assertTrue(true);`
-   	`}`
-`}`
+   class my-new-pluginTest extends PHPUnit_Framework_TestCase{
+   	   public function testTrueIsTrue() {
+      		   $this->assertTrue(true);
+   	   }
+   }
 
 Within the test case, we only have one statement:
 
