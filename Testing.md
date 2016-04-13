@@ -47,17 +47,17 @@ Example:
 
 To start using _Composer_ in a project, all we need is a `composer.json` file, like the one we have.
 
-`{`
-    `"require-dev": {`
-        `"10up/wp_mock": "dev-master",`
-        `"phpunit/phpunit": "4.8.*",`
-        `"mockery/mockery": "^0.9.4",`
-        `"guzzlehttp/guzzle": "^6.1"`
-    `},`
-    `"require": {`
-        `"wp-cli/wp-cli": "^0.22.0"`
-    `}`
-`}`
+        {
+            "require-dev": {
+            "10up/wp_mock": "dev-master",
+            "phpunit/phpunit": "4.8.*",
+            "mockery/mockery": "^0.9.4",
+            "guzzlehttp/guzzle": "^6.1"
+        },
+        "require": {
+            "wp-cli/wp-cli": "^0.22.0"
+        }
+    }
 
 This file describes dependencies of a project. The first (and often only) term specified within the `composer.json` is the `require` key, telling _Composer_ which packages the project depends on. The `require-dev` packages are packages that aren't necessary for our project to work and that shouldn't be included in the production version of it (like _PHPUnit_).
 
@@ -66,17 +66,17 @@ By running the command `composer install` (see _Travis CI_ log, line 178) all th
 Finally, we have all required packages and their dependencies installed within the `vendor` directory. But how can we use them?
 Without _Composer_, we would still have to `include`/`require` all the classes of the projects needed for our project. _Composer_ however provides a feature called **Autoloading**. Basically, all we have to do – in order to be able to use all the classes right away – is to include one tiny piece of code within some central bootstrap file:
 
-   `require_once __DIR__ . '/../vendor/autoload.php';`
+   require_once __DIR__ . '/../vendor/autoload.php';
 
 This is just a fake loader for `vendor/composer/autoload_real.php`, which in turn generates a couple of `autoload` files within the `vendor/composer` directory. As a result, an `autoload_classmap.php` file is generated, which contains a key-value map. With the key being the name abstraction of the class, the value represents the absolute path of that class. 
 
 Example entry:
 
-`'File_Iterator' => $vendorDir.'/phpunit/php-file-iterator/src/Iterator.php'`
+    'File_Iterator' => $vendorDir.'/phpunit/php-file-iterator/src/Iterator.php'
 
 Now we can easily instantiate the `Iterator`-class, within our code, without the need for further includes:
 
-   `$iterator = new File_Iterator();`
+   $iterator = new File_Iterator();
 
 In the background, _Composer_ now scans `autoload_classmap.php` for the key `File_iterator` and automatically includes `'path/to/vendor/vendor/phpunit/php-file-iterator/src/Iterator.php'` one line above, internally using _PHP_’s `spl_autoload_register()` function. 
 
@@ -84,36 +84,36 @@ In the background, _Composer_ now scans `autoload_classmap.php` for the key `Fil
 
 You have pulled and installed the _**Integreat**_ project as described, and thus you should have _PHPUnit_ installed already. _Composer_ did everything for you. _PHPUnit_ has a central configuration file, `phpunit.xml`. As you have pulled this file from `github/Integreat`, it comes preconfigured and should look like this:
 
-    `<phpunit bootstrap="tests/bootstrap.php">`
-	    `<testsuites>`
-		    `<testsuite name="Unit">`
-			    `<directory>tests/unit</directory>`
-		    `</testsuite>`
-	    	    `<testsuite name="Integration">`
-		    	    `<directory>tests/integration</directory>`
-		    `</testsuite>`
-	    `</testsuites>`
-    `</phpunit>`
+    <phpunit bootstrap="tests/bootstrap.php">
+	    <testsuites>
+		    <testsuite name="Unit">
+			    <directory>tests/unit</directory>
+		    </testsuite>
+	    	    <testsuite name="Integration">
+		    	    <directory>tests/integration</directory>
+		    </testsuite>
+	    </testsuites>
+    </phpunit>
 
 The XML-file specifies the bootstrap file (to launch `vendor/autoload.php`) and the location for test cases. As you can see, we have two directories for test cases. One is for unit-tests and the other is for integration tests. 
 
 As for the directory structure within the `tests/unit/` folder, we suggest that it should match the codebase directory structure. Example:
 Your root directory (`wordpress`) looks somewhat like this: 
 	
-`- ./wordpress/.git/`
-`- …`
-`- ./wordpress/tests/`
-`- ./wordpress/wp-admin/`
-`- ./wordpress/wp-content/`
-`- …`
+    ./wordpress/.git/
+…
+    ./wordpress/tests/
+    ./wordpress/wp-admin/`
+    ./wordpress/wp-content/
+…
 
 Now imagine, you want to test your new plugin `ig-my-new-plugin` (this is by the way our naming convention for self-written plugins: '`ig`' prefix and dashes in between), which is located at
 
-   `./wordpress/wp-content/plugins/ ig-my-new-plugin/my-new-plugin.php`
+    ./wordpress/wp-content/plugins/ ig-my-new-plugin/my-new-plugin.php
 
 The corresponding test case should be located at: 
 
-   `./wordpress/tests/unit/wp-content/plugins/ig-my-new-plugin/my-new-pluginTest.php`
+    ./wordpress/tests/unit/wp-content/plugins/ig-my-new-plugin/my-new-pluginTest.php
 
 As for the naming convention for unit tests, we suggest '`filenameTest`'.
 
@@ -129,12 +129,12 @@ For the test case, we need to create a class a name equal to the filename. Furth
 
 Within the test case, we only have one statement:
 
-`$this->assertTrue(true);`
+    $this->assertTrue(true);
 
 which is semantically equal to:
 
-        `if (true == true)  return test passed`
-	`else 		   return test failed`
+    if (true == true)  return test passed
+    else 		   return test failed
 
 Similarly, there’s an `assertFalse()` function. _PHPUnit_ provides a whole bunch of different assert functions. `assertArrayHasKey()`, `assertEquals()`, `assertFalse()`, `assertSame()` and `assertTrue()` are the most common ones.
 
