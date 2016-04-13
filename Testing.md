@@ -66,7 +66,7 @@ By running the command `composer install` (see _Travis CI_ log, line 178) all th
 Finally, we have all required packages and their dependencies installed within the `vendor` directory. But how can we use them?
 Without _Composer_, we would still have to `include`/`require` all the classes of the projects needed for our project. _Composer_ however provides a feature called **Autoloading**. Basically, all we have to do – in order to be able to use all the classes right away – is to include one tiny piece of code within some central bootstrap file:
 
-   require_once __DIR__ . '/../vendor/autoload.php';
+    require_once __DIR__ . '/../vendor/autoload.php';
 
 This is just a fake loader for `vendor/composer/autoload_real.php`, which in turn generates a couple of `autoload` files within the `vendor/composer` directory. As a result, an `autoload_classmap.php` file is generated, which contains a key-value map. With the key being the name abstraction of the class, the value represents the absolute path of that class. 
 
@@ -76,7 +76,7 @@ Example entry:
 
 Now we can easily instantiate the `Iterator`-class, within our code, without the need for further includes:
 
-   $iterator = new File_Iterator();
+    $iterator = new File_Iterator();
 
 In the background, _Composer_ now scans `autoload_classmap.php` for the key `File_iterator` and automatically includes `'path/to/vendor/vendor/phpunit/php-file-iterator/src/Iterator.php'` one line above, internally using _PHP_’s `spl_autoload_register()` function. 
 
