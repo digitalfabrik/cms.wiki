@@ -84,16 +84,16 @@ In the background, _Composer_ now scans `autoload_classmap.php` for the key `Fil
 
 You have pulled and installed the _**Integreat**_ project as described, and thus you should have _PHPUnit_ installed already. _Composer_ did everything for you. _PHPUnit_ has a central configuration file, `phpunit.xml`. As you have pulled this file from `github/Integreat`, it comes preconfigured and should look like this:
 
-`<phpunit bootstrap="tests/bootstrap.php">`
-	`<testsuites>`
-		`<testsuite name="Unit">`
-			`<directory>tests/unit</directory>`
-		`</testsuite>`
-		`<testsuite name="Integration">`
-			`<directory>tests/integration</directory>`
-		`</testsuite>`
-	`</testsuites>`
-`</phpunit>`
+    `<phpunit bootstrap="tests/bootstrap.php">`
+	    `<testsuites>`
+		    `<testsuite name="Unit">`
+			    `<directory>tests/unit</directory>`
+		    `</testsuite>`
+	    	    `<testsuite name="Integration">`
+		    	    `<directory>tests/integration</directory>`
+		    `</testsuite>`
+	    `</testsuites>`
+    `</phpunit>`
 
 The XML-file specifies the bootstrap file (to launch `vendor/autoload.php`) and the location for test cases. As you can see, we have two directories for test cases. One is for unit-tests and the other is for integration tests. 
 
@@ -121,11 +121,11 @@ Now that we finally decided on where to store the file and how its name should b
 
 For the test case, we need to create a class a name equal to the filename. Furthermore, that class has to extend the `PHPUnit_Framework_TestCase`.
 
-   class my-new-pluginTest extends PHPUnit_Framework_TestCase{
-   	   public function testTrueIsTrue() {
-      		   $this->assertTrue(true);
-   	   }
-   }
+    class my-new-pluginTest extends PHPUnit_Framework_TestCase{
+    	   public function testTrueIsTrue() {
+       		   $this->assertTrue(true);
+    	   }
+    } 
 
 Within the test case, we only have one statement:
 
