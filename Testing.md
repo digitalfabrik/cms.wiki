@@ -1,7 +1,7 @@
 # 1.	Introduction
 
 In order to satisfy the users’ needs and requirements, we need a well and easy functioning software product. Software testing however can become time-consuming and painful. The distributed development and numerous software dependencies within our project are complicating matters further.
-This is why we introduced **_Travis CI_**, a free **C**ontinuous **I**ntegration (CI) platform. Together with **_PHPUnit_**, **_Composer _** and **_WP_Mock_**, we have a software bundle that eases integration and testing a lot.
+This is why we introduced **_Travis CI_**, a free **C**ontinuous **I**ntegration (CI) platform. Together with **_PHPUnit_**, **_Composer_** and **_WP_Mock_**, we have a software bundle that eases integration and testing a lot.
 
 # 2.	_Travis CI_
 
