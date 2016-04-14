@@ -109,11 +109,11 @@ Your root directory (`wordpress`) looks somewhat like this:
 
 Now imagine, you want to test your new plugin `ig-my-new-plugin` (this is by the way our naming convention for self-written plugins: '`ig`' prefix and dashes in between), which is located at
 
-    ./wordpress/wp-content/plugins/ ig-my-new-plugin/my-new-plugin.php
+    ./wordpress/wp-content/plugins/ig-my-new-plugin/my_new_plugin.php
 
 The corresponding test case should be located at: 
 
-    ./wordpress/tests/unit/wp-content/plugins/ig-my-new-plugin/my-new-pluginTest.php
+    ./wordpress/tests/unit/wp-content/plugins/ig-my-new-plugin/my_new_pluginTest.php
 
 As for the naming convention for unit tests, we suggest '`filenameTest`'.
 
