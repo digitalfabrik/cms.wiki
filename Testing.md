@@ -15,7 +15,7 @@ As the name already suggests, the _Travis CI_ platform offers a CI service. We u
 
 Generally speaking, CI is a software development practice where members of a team integrate their work frequently. Software integration refers to the practice of combining individually tested software components into an integrated whole. Each integration will then be verified by building the project and testing the result. 
 
-How the project itself should be built is specified within the `.travis.yml` file, within our [cms-directory](https://github.com/Integreat/cms/). This, among other things, includes the specification of the programming language in use, dependency installation, as well as webserver (_Apache_) and database (_MySQL_) setup. If not stated differently, _Travis CI_ will assume _PHPUnit _as the testing framework of choice, which is indeed the case for our project. 
+How the project itself should be built is specified within the `.travis.yml` file, within our [cms-directory](https://github.com/Integreat/cms/). This, among other things, includes the specification of the programming language in use, dependency installation, as well as webserver (_Apache_) and database (_MySQL_) setup. If not stated differently, _Travis CI_ will assume _PHPUnit_ as the testing framework of choice, which is indeed the case for our project. 
 
 _Travis CI_ provides a [web interface](https://travis-ci.org/Integreat/cms/jobs/), where you can inspect the steps taken in order to build and test your `git commit`.
 
