@@ -44,11 +44,10 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 
         #Returned headers need to be changed to fit the external URL
         Header edit* Set-Cookie path=/wordpress/ path=/
-        Header edit* Set-Cookie path=/wordpress_test/ path=/
         Header edit* Set-Cookie server1.integreat-app.de cms-test.integreat-app.de
         Header edit* Location http:// https://
         Header edit* Location server1.integreat-app.de cms-test.integreat-app.de
-        Header edit* Location /wordpress_test/ /
+        Header edit* Location /wordpress/ /
 
         #returned content (e.g. links) needs to be changed to fit the external URL
         #<Location />
