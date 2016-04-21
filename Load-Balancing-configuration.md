@@ -67,7 +67,7 @@ Problem: the connection between the proxy and the load balancer is not encrypted
     <Directory /var/www/redirect>
         #the following section is identical to the .htaccess file of wordpress
         RewriteEngine On
-        RewriteBase /wordpress_test/
+        RewriteBase /wordpress/
         RewriteRule ^index\.php$ - [L]
 
         # add a trailing slash to /wp-admin
