@@ -115,3 +115,4 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 
 # Required Wordpress configuration
 The wp_blogs and wp_X_options site_url and site_home entries need to correspond to the proxy server domain. If HTTPS is enabled, some additional configuration is required (to be discussed).
+Wordpress delivers 403 Forbidden in some cases. Those pages will not be parsed by mod_substitute. These status codes need to be replaced by 200 OK. This should basically be fine as the error messages are "soft errors". The plugin ig-remove-403-forbidden solves this problem.
