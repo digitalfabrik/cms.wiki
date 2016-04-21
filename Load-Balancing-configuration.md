@@ -13,31 +13,48 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 ## /etc/apache2/sites-enabled/virtualhost.conf
 
     <VirtualHost *:80>
-        ServerName cms-test.integreat-app.de
+        ServerName cms.integreat-app.de
+        ServerAlias regensburg.integreat-app.de
         DocumentRoot /var/www/redirect
 
-        ProxyPass /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
-        ProxyPassReverse /wordpress_test/ http://server1.integreat-app.de/wordpress_test/
+        #ProxyPass /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        #ProxyPassReverse /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
 
-        #Always redirect to HTTPS, but not for .well-known which is required for webroot certificate retrieval from Let's Encrypt
         RewriteEngine on
 
         RewriteCond %{REQUEST_URI} !^\/\.well-known\/
         RewriteRule (.*) https://%{HTTP_HOST}$1 [L,R=301]
+
     </VirtualHost>
 
     <Virtualhost *:443>
-        ServerName cms-test.integreat-app.de
-        DocumentRoot /var/www/redirect
+        ServerName cms.integreat-app.de
+        DocumentRoot /var/www/redirect/
 
         SSLEngine On
-        SSLCertificateFile /etc/letsencrypt/live/cms-test.integreat-app.de/cert.pem
-        SSLCertificateChainFile /etc/letsencrypt/live/cms-test.integreat-app.de/chain.pem
-        SSLCertificateKeyFile /etc/letsencrypt/live/cms-test.integreat-app.de/privkey.pem
+        SSLCertificateFile /etc/letsencrypt/live/cms.integreat-app.de/cert.pem
+        SSLCertificateChainFile /etc/letsencrypt/live/cms.integreat-app.de/chain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/cms.integreat-app.de/privkey.pem
 
-        ProxyPass /wordpress_test/ http://cms-test.integreat-app.de/wordpress_test/
-        ProxyPassReverse /wordpress_test/ http://cms-test.integreat-app.de/wordpress_test/
+        ProxyPass / http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        ProxyPassReverse / http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
 
+        ProxyPass /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        ProxyPassReverse /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+
+
+        Header edit* Set-Cookie path=/wordpress/ path=/
+
+        #<Location />
+        AddOutputFilterByType SUBSTITUTE text/html application/json
+        Substitute "s|http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/|http://cms.integreat-app.de/|in"
+        Substitute "s|http://vmkrcmar21.informatik.tu-muenchen.de|https://cms.integreat-app.de|in"
+        Substitute "s|vmkrcmar21.informatik.tu-muenchen.de|cms.integreat-app.de|in"
+        Substitute "s|http://|https://|in"
+        Substitute "s|http:\\/\\/|https:\\/\\/|in"
+        Substitute "s|\\/wordpress\\/|\\/|in"
+        Substitute "s|/wordpress/|/|in"
+        #</Location>
     </VirtualHost>
 ## /etc/apache2/sites-enabled/rewrite-rules.conf
     <Directory /var/www>
