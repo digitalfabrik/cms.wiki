@@ -14,9 +14,13 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 
     <VirtualHost *:80>
         ServerName cms.integreat-app.de
+
+        #All cities should land here
         ServerAlias *.integreat-app.de
+        #the redirect to https://cms.integreat-app.de/cityname/wp-admin/ is managed by a PHP file in the /var/www/redirect/ folder
         DocumentRoot /var/www/redirect
 
+        #mod_rewrite could be used instead of the PHP redirect above
         #RewriteEngine on
 
         #RewriteCond %{REQUEST_URI} !^\/\.well-known\/
@@ -28,18 +32,17 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         ServerName cms.integreat-app.de
         DocumentRoot /var/www/redirect/
 
+        #active SSL, we're using Let's Encrypt
         SSLEngine On
         SSLCertificateFile /etc/letsencrypt/live/cms.integreat-app.de/cert.pem
         SSLCertificateChainFile /etc/letsencrypt/live/cms.integreat-app.de/chain.pem
         SSLCertificateKeyFile /etc/letsencrypt/live/cms.integreat-app.de/privkey.pem
 
+        #Proxy the root location to the PHP backend server. mod_proxy_balancer can be used for balancing
         ProxyPass / http://server1.integreat-app.de/wordpress/
         ProxyPassReverse / http://server1.integreat-app.de/wordpress/
 
-        ProxyPass /wordpress/ http://server1.integreat-app.de/wordpress/
-        ProxyPassReverse /wordpress/ http://server1.integreat-app.de/wordpress/
-
-
+        #Returned headers need to be changed to fit the external URL
         Header edit* Set-Cookie path=/wordpress/ path=/
         Header edit* Set-Cookie path=/wordpress_test/ path=/
         Header edit* Set-Cookie server1.integreat-app.de cms-test.integreat-app.de
@@ -47,6 +50,7 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         Header edit* Location server1.integreat-app.de cms-test.integreat-app.de
         Header edit* Location /wordpress_test/ /
 
+        #returned content (e.g. links) needs to be changed to fit the external URL
         #<Location />
         AddOutputFilterByType SUBSTITUTE text/html application/json
         Substitute "s|/wordpress_test/|/|in"
