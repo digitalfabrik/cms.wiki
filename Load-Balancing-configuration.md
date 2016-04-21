@@ -32,7 +32,7 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         ServerName cms.integreat-app.de
         DocumentRoot /var/www/redirect/
 
-        #active SSL, we're using Let's Encrypt
+        #activate SSL, we're using Let's Encrypt
         SSLEngine On
         SSLCertificateFile /etc/letsencrypt/live/cms.integreat-app.de/cert.pem
         SSLCertificateChainFile /etc/letsencrypt/live/cms.integreat-app.de/chain.pem
