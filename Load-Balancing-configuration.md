@@ -14,16 +14,13 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 
     <VirtualHost *:80>
         ServerName cms.integreat-app.de
-        ServerAlias regensburg.integreat-app.de
+        ServerAlias *.integreat-app.de
         DocumentRoot /var/www/redirect
 
-        #ProxyPass /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
-        #ProxyPassReverse /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        #RewriteEngine on
 
-        RewriteEngine on
-
-        RewriteCond %{REQUEST_URI} !^\/\.well-known\/
-        RewriteRule (.*) https://%{HTTP_HOST}$1 [L,R=301]
+        #RewriteCond %{REQUEST_URI} !^\/\.well-known\/
+        #RewriteRule (.*) https://%{HTTP_HOST}$1 [L,R=301]
 
     </VirtualHost>
 
@@ -36,20 +33,25 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         SSLCertificateChainFile /etc/letsencrypt/live/cms.integreat-app.de/chain.pem
         SSLCertificateKeyFile /etc/letsencrypt/live/cms.integreat-app.de/privkey.pem
 
-        ProxyPass / http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
-        ProxyPassReverse / http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        ProxyPass / http://server1.integreat-app.de/wordpress/
+        ProxyPassReverse / http://server1.integreat-app.de/wordpress/
 
-        ProxyPass /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
-        ProxyPassReverse /wordpress/ http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/
+        ProxyPass /wordpress/ http://server1.integreat-app.de/wordpress/
+        ProxyPassReverse /wordpress/ http://server1.integreat-app.de/wordpress/
 
 
         Header edit* Set-Cookie path=/wordpress/ path=/
+        Header edit* Set-Cookie path=/wordpress_test/ path=/
+        Header edit* Set-Cookie server1.integreat-app.de cms-test.integreat-app.de
+        Header edit* Location http:// https://
+        Header edit* Location server1.integreat-app.de cms-test.integreat-app.de
+        Header edit* Location /wordpress_test/ /
 
         #<Location />
         AddOutputFilterByType SUBSTITUTE text/html application/json
-        Substitute "s|http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/|http://cms.integreat-app.de/|in"
-        Substitute "s|http://vmkrcmar21.informatik.tu-muenchen.de|https://cms.integreat-app.de|in"
-        Substitute "s|vmkrcmar21.informatik.tu-muenchen.de|cms.integreat-app.de|in"
+        Substitute "s|http://server1.integreat-app.de/wordpress/|http://cms.integreat-app.de/|in"
+        Substitute "s|http://server1.integreat-app.de|https://cms.integreat-app.de|in"
+        Substitute "s|server1.integreat-app.de|cms.integreat-app.de|in"
         Substitute "s|http://|https://|in"
         Substitute "s|http:\\/\\/|https:\\/\\/|in"
         Substitute "s|\\/wordpress\\/|\\/|in"
