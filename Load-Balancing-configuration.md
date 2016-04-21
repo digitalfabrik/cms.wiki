@@ -64,7 +64,7 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         #</Location>
     </VirtualHost>
 ## /etc/apache2/sites-enabled/rewrite-rules.conf
-    <Directory /var/www>
+    <Directory /var/www/redirect>
         #the following section is identical to the .htaccess file of wordpress
         RewriteEngine On
         RewriteBase /wordpress_test/
@@ -101,13 +101,13 @@ Problem: the connection between the proxy and the load balancer is not encrypted
         ServerAdmin webmaster@localhost
         DocumentRoot /var/www/html/
         ServerName server1.integreat-app.de
-        <Directory /var/www/html/wordpress_test>
+        <Directory /var/www/html/wordpress>
                 AllowOverride All
                 Options -Indexes
         </Directory>
         
         #Changes the Host header field. This prevents wordpress vom redirecting to the site_url
-        RequestHeader edit Host server1.integreat-app.de cms-test.integreat-app.de
+        RequestHeader edit Host server1.integreat-app.de cms.integreat-app.de
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
