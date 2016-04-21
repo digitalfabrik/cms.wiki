@@ -7,5 +7,5 @@
 [[Scalability]]<br>
 [[Testing]] - Everything about testing your code<br>
 [[Updating Wordpress and Plugins]]<br>
-[[WPML Features]]
+[[WPML Features]]<br>
 [[Create new Plugin]]
