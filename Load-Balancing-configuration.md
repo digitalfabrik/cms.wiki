@@ -49,6 +49,7 @@ Problem: the connection between the proxy and the load balancer is not encrypted
 
         #<Location />
         AddOutputFilterByType SUBSTITUTE text/html application/json
+        Substitute "s|/wordpress_test/|/|in"
         Substitute "s|http://server1.integreat-app.de/wordpress/|http://cms.integreat-app.de/|in"
         Substitute "s|http://server1.integreat-app.de|https://cms.integreat-app.de|in"
         Substitute "s|server1.integreat-app.de|cms.integreat-app.de|in"
