@@ -26,9 +26,9 @@ Some more words about the theory. To make it more concrete, the text contains va
  * Since we have no performance issues so far, caching is not involved in our API yet. It however makes sense to introduce caching. This is because gathering the data requires processing various database queries. Furthermore, it is very likely that the information of one response can be reused for future responses. New and fresh content has to be propagated to all clients and it is very likely, that most clients are missing the same piece of information.
 * Uniform Interface
  * RESTful applications utilize uniform interfaces to communicate with the clients. Or in other words, clients know how to deal with a REST interface.
-  * Resources are uniquely identified by their URI: `HTTP://example.com/cat/lucy` will return the dataset to cat Lucy and `HTTP://example.com/dog/paul` will return information about a dog named Paul.
-  * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
-  * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
+   * Resources are uniquely identified by their URI: `HTTP://example.com/cat/lucy` will return the dataset to cat Lucy and `HTTP://example.com/dog/paul` will return information about a dog named Paul.
+   * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
+   * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
  * The GET-request 
    `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2016-02-29` returns a JSON containing all modified content since the 29th of February 2016.
 * Layered System
