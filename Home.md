@@ -1,6 +1,7 @@
 # Contents
 
 [[Getting started]] - Initial Setup <br>
+[[Create new Plugin]] - 
 [[Load Balancing configuration]] - Adjust the redirect settings<br>
 [[Modification of third party code]] - Coding Guidelines<br>
 [[Set up a new instance]]<br>
