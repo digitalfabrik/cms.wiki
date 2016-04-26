@@ -89,14 +89,15 @@ As explained above, the function register_rest_route requires `namespace`, `rout
 
 * `namespace`: The globally defined namespace is `/extensions/` for Version V1 of the API and `/extensions/V0/` for Version V0 of the API.
 * `route`: `/modified_content/`
-* `args`
+* `args` 
  * `method`: `'methods' => WP_REST_Server::READABLE // which is GET`
  * `callback`: `'callback' => 'get_modified_content'` 
    The callback function is used to retrieve the modified contents from the database.
- * `args`: 
+ * `args`:
+
     'since' => [
-       'required' => true,
-       'validate_callback' => [$this, 'validate_datetime']
+        'required' => true,
+        'validate_callback' => [$this, 'validate_datetime']
     ]
 
 The endpoint requires the client to specify the point of time (since) when she has last received contents from the server. E.g.:
@@ -104,8 +105,9 @@ The endpoint requires the client to specify the point of time (since) when she h
     …/extensions/v0/modified_content/pages?since=2015-01-25T09%3A27%3A49%2B0000
 
 
-Now if a request comes in, Wordpress 
-1. Searches for a registered route (namespace, URI and method have to match).
-2. Executes the corresponding callback function (here: 'get_modified_content').
+Now if a request comes in, Wordpress:<br><br>
+1. Searches for a registered route (namespace, URI and method have to match).<br>
+2. Executes the corresponding callback function (here: `'get_modified_content'`).<br>
 3. Creates a response with the return value of the callback function.
+
 
