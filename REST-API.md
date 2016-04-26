@@ -1,18 +1,22 @@
 # 1.	Introduction
 
 Representational State Transfer (REST) is a software paradigm describing the mode of interaction between various entities in a distributed environment. Since it’s a paradigm, it is not bound to a specific programing language or implementation. Any application that fulfils the architectural constraints given by REST can be a RESTful application. Those are:
-•	Client-Server
-•	Stateless
-•	Cache
-•	Uniform Interface
-•	Layered System
-•	(Code-On-Demand)
+
+* Client-Server
+* Stateless
+* Cache
+* Uniform Interface
+* Layered System
+* (Code-On-Demand)
+
 We use the REST paradigm for the backend API. The API allows people to retrieve data from our webserver that is running Wordpress. More particularly, a user sends a specific string to the API, which then parses the string and returns the desired value. A user could be the Integreat smartphone-app requesting the most recent contents for a specific instance like Augsburg.
 
 
-# 2.	_Travis CI_
+# 2.	REST
+Some more words about the theory. To make it more concrete, the text contains various examples that combine theory and our Integreat REST API.
 
-As the name already suggests, the _Travis CI_ platform offers a CI service. We use it together with our version control system _Github_. Once you have pushed to _Github_, it automatically triggers _Travis CI_ to build and test the new version of our project. This includes _Travis CI_ doing the following steps:
+*a
+   *b
 
    1.	Assign VM
    2.	Clone repository
