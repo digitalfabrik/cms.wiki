@@ -27,164 +27,85 @@ Some more words about the theory. To make it more concrete, the text contains va
 * Uniform Interface
  * RESTful applications utilize uniform interfaces to communicate with the clients. Or in other words, clients know how to deal with a REST interface.
    * Resources are uniquely identified by their URI: `HTTP://example.com/cat/lucy` will return the dataset to cat Lucy and `HTTP://example.com/dog/paul` will return information about a dog named Paul.
-   * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
-   * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
+    * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
+    * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
  * The GET-request 
    `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2016-02-29` returns a JSON containing all modified content since the 29th of February 2016.
 * Layered System
+ * Layering is kind of misleading. It is more about the separation of concerns. The REST interface hides the complexity to the client. Everything she needs to know is where to find the resource how the response representation looks like. Request processing is completely hidden to the client.
+The server on the other hand, the server has no clue about the data processing on the client side.
+ * Receiving a client request, our REST API first parses the request URI. That way we get to know about which particular data the client desires. This is followed by a couple of database requests. The resulting dataset is then tied up to a JSON parcel and delivered back to the client. Parsing, SQL-actions, formatting, etc. is hidden to the clients view.
+Similarly, the server is not concerned with the data processing on the client side.
 
 
+# 3. Wordpress REST API
 
-_Travis CI_ provides a [web interface](https://travis-ci.org/Integreat/cms/jobs/), where you can inspect the steps taken in order to build and test your `git commit`.
+We utilize the Wordpress REST API and extended it with the `ig-wp-api-extension` plugin such that it satisfies all our needs.
+The Wordpress REST API utilizes the terms Endpoint and Route. 
+Endpoints are functions that are available through the API and they perform several actions like retrieving posts (e.G.: `GET wp/v2/posts/100`) or creating a new user. More particularly, an endpoint triggers a method that performs a specific task.
+Routes are pointers to an endpoint (e.G.: `/posts/100`). Wordpress however has to know about those routes. Thus we have to register them. This is done using the [function](https://developer.wordpress.org/reference/functions/register_rest_route/)
+`register_rest_route($namespace, $route, $args = array(), $override= false)`.
 
-Example:
+It takes 4 (`callback` is part of `args`) arguments:
 
-[`Commit 4b810f0`](https://travis-ci.org/Integreat/cms/jobs/121155490)
+* namespace:
+ * Namespaces are the first part of the URL for the endpoint. They should be used as a vendor/package prefix to prevent clashes between custom routes. 
+ * Namespaces in general should follow the pattern of vendor/v1, where vendor is typically your plugin or theme slug, and v1 represents the first version of the API.
+ * That way, if I write a plugin that adds a route called menus, it can be used side by side with a plugin you wrote that adds a route called menus—just as long as we use different namespaces that correspond to the plugin’s name.
+* route: That's the URL-part after the namepace
+* callback: function to treat the client request
+* args:  By default, routes receive all arguments passed in from the request. Arguments are defined as a map in the key args for each endpoint (next to your callback option). This map uses the name of the argument of the key, with the value being a map of options for that argument. This array can contain a key for default, required, sanitize_callback and validate_callback.
+* overwrite: false by default, true means that already existing, declared routes will be overwritten
 
-Viewing the website, you’ll see a log of what has happened:
+Further information about the WP REST API can be found (here)[http://v2.wp-api.org/extending/adding/].
 
+# 4. ig-wp-api-extension
 
-* `worker information` and `build system information` provides details about the system and its pre-installed software.
-* `git clone --depth=50 https://github.com/Integreat/cms.git Integreat/cms` , our git repository is cloned
-* Next, _PHP_ version 5.5 is installed
-* Line 178 to 627 are the execution results of the commands given by our `.travis.yml`
+In this chapter, you’ll get to know about the implementation of our API.
+The `ig-wp-api-extension-plugin` is initiated with in the `plugin.php`-file.
+There we add a hook to the `rest_api_init`-[action](https://developer.wordpress.org/reference/hooks/rest_api_init/), which fires when an API request arrives.
+`add_action('rest_api_init', function () {  /*Set up REST API*/ });`
 
-The majority of the log is self-explaining. However, the _Composer_ part isn’t and this is why we dive a bit deeper here.
+In the corresponding callback function we initiate the REST API by initiating our endpoints. We have 5 different endpoints:
 
-# 3.	_Composer_
+* `const ENDPOINT_MULTISITES = 'multisites';`
+* `const ENDPOINT_LANGUAGES = 'languages';`
+* `const ENDPOINT_PAGES = 'pages';`
+* `const ENDPOINT_EVENTS = 'events';`
+* `const ENDPOINT_DISCLAIMER = 'disclaimer';`
 
-This section is not necessarily required for testing. However, reading it provides a better overall understanding of the subject.
-As your _PHP_ applications become larger and more complex, managing dependencies via a list of includes becomes a chore, and it's also seen as bad practice today. The _Composer_ manages packages on a per-project basis, installing them inside of a project. Thus, it is a dependency manager.
+Each endpoint is meant for a different route. The languages-endpoint serves requests to the route `/languages/wpml/` whereas the pages-endpoint serves requests to the resource at `/modified_content/`. Since the pages-endpoint is the most vivid instance, I’ll use this endpoint to explain the working of the plugin.
+First of all, the route to the endpoint has to be registered:
 
-Example:
+`register_rest_route($namespace, $baseRoute . $subPath, $routeOptions);`
 
-* You have a project that depends on a number of libraries.
-* Some of those libraries depend on other libraries.
-* _Composer_ enables you to declare the libraries you depend on.
-* _Composer_ finds out which versions of which packages can and need to be installed, and installs them (including the packages your required package depend on)
+More particularly
 
-To start using _Composer_ in a project, all we need is a `composer.json` file, like the one we have.
+1. `plugin.php`: 	`$endpoint->register_routes($versioned_namespace);`
+2. `RestApi_ModifiedContent.php`:  	`parent::register_route( /*…*/);`
+3. `RestApi_ExtensionBase.php`: 	 `register_rest_route( /*..*/);`
 
-        {
-            "require-dev": {
-            "10up/wp_mock": "dev-master",
-            "phpunit/phpunit": "4.8.*",
-            "mockery/mockery": "^0.9.4",
-            "guzzlehttp/guzzle": "^6.1"
-        },
-        "require": {
-            "wp-cli/wp-cli": "^0.22.0"
-        }
-    }
+As explained above, the function register_rest_route requires `namespace`, `route` and `args` as parameters.
 
-This file describes dependencies of a project. The first (and often only) term specified within the `composer.json` is the `require` key, telling _Composer_ which packages the project depends on. The `require-dev` packages are packages that aren't necessary for our project to work and that shouldn't be included in the production version of it (like _PHPUnit_).
+* `namespace`: The globally defined namespace is `/extensions/` for Version V1 of the API and `/extensions/V0/` for Version V0 of the API.
+* `route`: `/modified_content/`
+* `args`
+ * `method`: `'methods' => WP_REST_Server::READABLE // which is GET`
+ * `callback`: `'callback' => 'get_modified_content'` 
+   The callback function is used to retrieve the modified contents from the database.
+ * `args`: 
+    'since' => [
+       'required' => true,
+       'validate_callback' => [$this, 'validate_datetime']
+    ]
 
-By running the command `composer install` (see _Travis CI_ log, line 178) all the dependencies are downloaded from the _**Packagist**_ repository and installed locally (which you can view within the log file, too, when expanding line 178) within the `vendor` directory. The downloaded packages very often utilize additional packages, too. The _WP-CLI_ application for instance requires various _Symphony_ packages (see the `composer.json` of `wp-cli` within the `vendor/wp-cli/wp-cli/` directory). _Composer_ of course takes care of those dependencies by downloading them for us.
+The endpoint requires the client to specify the point of time (since) when she has last received contents from the server. E.g.:
 
-Finally, we have all required packages and their dependencies installed within the `vendor` directory. But how can we use them?
-Without _Composer_, we would still have to `include`/`require` all the classes of the projects needed for our project. _Composer_ however provides a feature called **Autoloading**. Basically, all we have to do – in order to be able to use all the classes right away – is to include one tiny piece of code within some central bootstrap file:
-
-    require_once __DIR__ . '/../vendor/autoload.php';
-
-This is just a fake loader for `vendor/composer/autoload_real.php`, which in turn generates a couple of `autoload` files within the `vendor/composer` directory. As a result, an `autoload_classmap.php` file is generated, which contains a key-value map. With the key being the name abstraction of the class, the value represents the absolute path of that class. 
-
-Example entry:
-
-    'File_Iterator' => $vendorDir.'/phpunit/php-file-iterator/src/Iterator.php'
-
-Now we can easily instantiate the `Iterator`-class, within our code, without the need for further includes:
-
-    $iterator = new File_Iterator();
-
-In the background, _Composer_ now scans `autoload_classmap.php` for the key `File_iterator` and automatically includes `'path/to/vendor/vendor/phpunit/php-file-iterator/src/Iterator.php'` one line above, internally using _PHP_’s `spl_autoload_register()` function. 
-
-# 4.	_PHPUnit_
-
-You have pulled and installed the _**Integreat**_ project as described, and thus you should have _PHPUnit_ installed already. _Composer_ did everything for you. _PHPUnit_ has a central configuration file, `phpunit.xml`. As you have pulled this file from `github/Integreat`, it comes preconfigured and should look like this:
-
-    <phpunit bootstrap="tests/bootstrap.php">
-	    <testsuites>
-		    <testsuite name="Unit">
-			    <directory>tests/unit</directory>
-		    </testsuite>
-	    	    <testsuite name="Integration">
-		    	    <directory>tests/integration</directory>
-		    </testsuite>
-	    </testsuites>
-    </phpunit>
-
-The XML-file specifies the bootstrap file (to launch `vendor/autoload.php`) and the location for test cases. As you can see, we have two directories for test cases. One is for unit-tests and the other is for integration tests. 
-
-As for the directory structure within the `tests/unit/` folder, we suggest that it should match the codebase directory structure. Example:
-Your root directory (`wordpress`) looks somewhat like this: 
-	
-    ./wordpress/.git/
-…
-    ./wordpress/tests/
-    ./wordpress/wp-admin/`
-    ./wordpress/wp-content/
-…
-
-Now imagine, you want to test your new plugin `ig-my-new-plugin` (this is by the way our naming convention for self-written plugins: '`ig`' prefix and dashes in between), which is located at
-
-    ./wordpress/wp-content/plugins/ig-my-new-plugin/my_new_plugin.php
-
-The corresponding test case should be located at: 
-
-    ./wordpress/tests/unit/wp-content/plugins/ig-my-new-plugin/my_new_pluginTest.php
-
-As for the naming convention for unit tests, we suggest '`filenameTest`'.
-
-Now that we finally decided on where to store the file and how its name should be, it’s time to write a first test. We want to write a very simple unit test for our new plugin.
-
-For the test case, we need to create a class a name equal to the filename. Furthermore, that class has to extend the `PHPUnit_Framework_TestCase`.
-
-    class my-new-pluginTest extends PHPUnit_Framework_TestCase{
-    	   public function testTrueIsTrue() {
-       		   $this->assertTrue(true);
-    	   }
-    } 
-
-Within the test case, we only have one statement:
-
-    $this->assertTrue(true);
-
-which is semantically equal to:
-
-    if (true == true)  return test passed
-    else 		   return test failed
-
-Similarly, there’s an `assertFalse()` function. _PHPUnit_ provides a whole bunch of different assert functions. `assertArrayHasKey()`, `assertEquals()`, `assertFalse()`, `assertSame()` and `assertTrue()` are the most common ones.
-
-For further information I recommend the tutorial of [Juan Treminio](https://jtreminio.com/2013/03/unit-testing-tutorial-part-2-assertions-writing-a-useful-test-and-dataprovider/) or the [official documentation](https://phpunit.de/documentation.html).
-
-But before we leave this chapter, I would like to address the concept of **Mocking**. Modelling the expected behaviour is easy if the code you want to test is transparent, meaning that it is comprehensible, not too extensive, independent from inaccessible 3rd party code, …
-
-Imagine, within your code you utilize a 3rd party web API. Testing your code, everything could happen. Your request could be invalid or the servers providing the API could be temporarily inaccessible. What if the interface changes? All those cases makes test fail, although it’s actually not your code that’s wrong.
-
-Mocking (Mock: Ger. “Attrappe”) is a technique, used in software testing to get rid of the problems stated above. You basically replace those complicated, opaque parts of the code with simple fake code, modelling the expected behaviour. For further information, I recommend the tutorial of [Juan Treminio](https://jtreminio.com/2013/03/unit-testing-tutorial-part-4-mock-objects-stub-methods-dependency-injection/) or the documentation of the [_PHPUnit_ mocking framework](https://phpunit.de/manual/current/en/test-doubles.html ).
-
-There are various mocking Frameworks that ease the use of mocks a lot. _PHPunit_ comes up with one as well as _Wordpress_ does. The mocking Framework of _Wordpress_ is called _**WP_Mock**_ and it is utilized to mock _Wordpress_ behaviour.
-A good starting point here is provided by the _Github_ site of the [_WP_Mock_ project](https://github.com/10up/wp_mock/blob/master/README.md).
-
-# 5.	Summary
-
-The `composer.json` defines dependencies on [`phpunit`](https://phpunit.de/) for the actual unit tests, [`wp_mock`](https://github.com/10up/wp_mock) for mocking WordPress functionality and [`mockery`](http://docs.mockery.io/en/latest/) to mock classes (e.g. from other plugins).
-There is also a dependency on [`guzzle`](http://docs.guzzlephp.org/en/latest/) to send HTTP requests.
-
-Every test class should then extend `TestCase` from `WP_Mock\Tools\TestCase` so that the testing framework is properly set up.
-Note that unit tests as of now only work for plugins that do not have any dependencies on the WordPress core or other plugins since these are only partially or not at all loaded.
-At test case could then look like this:
-
-    <?php
-
-    use WP_Mock\Tools\TestCase;
-
-    class DummyTest extends TestCase {
-    	public function testTrueIsTrue() {
-    		$this->assertTrue(true);
-    	}
-    }
+    …/extensions/v0/modified_content/pages?since=2015-01-25T09%3A27%3A49%2B0000
 
 
-To run the tests, run `phpunit` in your WordPress directory.
+Now if a request comes in, Wordpress 
+1. Searches for a registered route (namespace, URI and method have to match).
+2. Executes the corresponding callback function (here: 'get_modified_content').
+3. Creates a response with the return value of the callback function.
+
