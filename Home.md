@@ -1,7 +1,7 @@
 # Contents
 
 [[Getting started]] - Initial Setup <br>
-[[Create new Plugin]] - <br>
+[[Create new Plugin]]<br>
 [[Load Balancing configuration]] - Adjust the redirect settings<br>
 [[Modification of third party code]] - Coding Guidelines<br>
 [[Set up a new instance]]<br>
@@ -9,4 +9,5 @@
 [[Testing]] - Everything about testing your code<br>
 [[Updating Wordpress and Plugins]]<br>
 [[WPML Features]]<br>
-[[Create new Plugin]]
+[[Create new Plugin]]<br>
+[[REST API]]
