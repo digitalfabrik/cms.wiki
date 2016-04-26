@@ -15,8 +15,8 @@ We use the REST paradigm for the backend API. The API allows people to retrieve 
 # 2.	REST
 Some more words about the theory. To make it more concrete, the text contains various examples that combine theory and our Integreat REST API.
 
-*a
-   *b
+* a
+   * b
 
    1.	Assign VM
    2.	Clone repository
