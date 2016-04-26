@@ -15,8 +15,11 @@ We use the REST paradigm for the backend API. The API allows people to retrieve 
 # 2.	REST
 Some more words about the theory. To make it more concrete, the text contains various examples that combine theory and our Integreat REST API.
 
-* a
-   * b
+* Client-Server
+ * This basically means, that we have clients demanding a service provided by a server. 
+ * In our system Clients are represented by the Integreat smartphone-app, whereas the Server is represented by the webserver hosting Wordpress.
+* Stateless
+ * The server does not store any state-information about clients. The client itself has to provide all necessary information in order to make her request viable. HTTP itself for example is stateless. HTTP Cookies introduce state to the HTTP protocol.
 
    1.	Assign VM
    2.	Clone repository
