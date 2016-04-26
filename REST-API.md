@@ -32,9 +32,9 @@ Some more words about the theory. To make it more concrete, the text contains va
  * The GET-request 
    `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2016-02-29` returns a JSON containing all modified content since the 29th of February 2016.
 * Layered System
- * Layering is kind of misleading. It is more about the separation of concerns. The REST interface hides the complexity to the client. Everything she needs to know is where to find the resource how the response representation looks like. Request processing is completely hidden to the client.
+ * Layering is kind of misleading. It is more about the separation of concerns. The REST interface hides the complexity to the client. Everything she needs to know is where to find the resource how the response representation looks like. Request processing is completely hidden to the client.<br>
 The server on the other hand, the server has no clue about the data processing on the client side.
- * Receiving a client request, our REST API first parses the request URI. That way we get to know about which particular data the client desires. This is followed by a couple of database requests. The resulting dataset is then tied up to a JSON parcel and delivered back to the client. Parsing, SQL-actions, formatting, etc. is hidden to the clients view.
+ * Receiving a client request, our REST API first parses the request URI. That way we get to know about which particular data the client desires. This is followed by a couple of database requests. The resulting dataset is then tied up to a JSON parcel and delivered back to the client. Parsing, SQL-actions, formatting, etc. is hidden to the clients view.<br>
 Similarly, the server is not concerned with the data processing on the client side.
 
 
@@ -55,7 +55,7 @@ It takes 4 (`callback` is part of `args`) arguments:
 * route: That's the URL-part after the namepace
 * callback: function to treat the client request
 * args:  By default, routes receive all arguments passed in from the request. Arguments are defined as a map in the key args for each endpoint (next to your callback option). This map uses the name of the argument of the key, with the value being a map of options for that argument. This array can contain a key for default, required, sanitize_callback and validate_callback.
-* overwrite: false by default, true means that already existing, declared routes will be overwritten
+* overwrite: false by default, true means that already existing, declared routes will be overwritten.<br><br>
 
 Further information about the WP REST API can be found (here)[http://v2.wp-api.org/extending/adding/].
 
@@ -63,7 +63,7 @@ Further information about the WP REST API can be found (here)[http://v2.wp-api.o
 
 In this chapter, you’ll get to know about the implementation of our API.
 The `ig-wp-api-extension-plugin` is initiated with in the `plugin.php`-file.
-There we add a hook to the `rest_api_init`-[action](https://developer.wordpress.org/reference/hooks/rest_api_init/), which fires when an API request arrives.
+There we add a hook to the `rest_api_init`-[action](https://developer.wordpress.org/reference/hooks/rest_api_init/), which fires when an API request arrives.<br><br>
 `add_action('rest_api_init', function () {  /*Set up REST API*/ });`
 
 In the corresponding callback function we initiate the REST API by initiating our endpoints. We have 5 different endpoints:
@@ -75,9 +75,9 @@ In the corresponding callback function we initiate the REST API by initiating ou
 * `const ENDPOINT_DISCLAIMER = 'disclaimer';`
 
 Each endpoint is meant for a different route. The languages-endpoint serves requests to the route `/languages/wpml/` whereas the pages-endpoint serves requests to the resource at `/modified_content/`. Since the pages-endpoint is the most vivid instance, I’ll use this endpoint to explain the working of the plugin.
-First of all, the route to the endpoint has to be registered:
+First of all, the route to the endpoint has to be registered:<br><br>
 
-`register_rest_route($namespace, $baseRoute . $subPath, $routeOptions);`
+`register_rest_route($namespace, $baseRoute . $subPath, $routeOptions);`<br><br>
 
 More particularly
 
@@ -95,10 +95,10 @@ As explained above, the function register_rest_route requires `namespace`, `rout
    The callback function is used to retrieve the modified contents from the database.
  * `args`:
 
-    'since' => [
-        'required' => true,
-        'validate_callback' => [$this, 'validate_datetime']
-    ]
+    `'since' => [`
+        `'required' => true,`
+        `'validate_callback' => [$this, 'validate_datetime']`
+    `]`
 
 The endpoint requires the client to specify the point of time (since) when she has last received contents from the server. E.g.:
 
