@@ -20,16 +20,20 @@ Some more words about the theory. To make it more concrete, the text contains va
  * In our system Clients are represented by the Integreat smartphone-app, whereas the Server is represented by the webserver hosting Wordpress.
 * Stateless
  * The server does not store any state-information about clients. The client itself has to provide all necessary information in order to make her request viable. HTTP itself for example is stateless. HTTP Cookies introduce state to the HTTP protocol.
+ * We do not require any state in order to grant service. All we need is a timestamp provided by the client. Every couple of hours the Integreat App queries the server for content. Obviously, the server only transfers which has not been received by the client yet. For this purpose, the client sends date and time of her most current content download.
+* Cache
+ * The server temporarily stores data of responses to previous requests in order to reuse that data for future. This is especially important if generating data is expensive and future requests are likely to desire the same piece of data and can thus be reused.
+ * Since we have no performance issues so far, caching is not involved in our API yet. It however makes sense to introduce caching. This is because gathering the data requires processing various database queries. Furthermore, it is very likely that the information of one response can be reused for future responses. New and fresh content has to be propagated to all clients and it is very likely, that most clients are missing the same piece of information.
+* Uniform Interface
+ * RESTful applications utilize uniform interfaces to communicate with the clients. Or in other words, clients know how to deal with a REST interface.
+  * Resources are uniquely identified by their URI: `HTTP://example.com/cat/lucy` will return the dataset to cat Lucy and `HTTP://example.com/dog/paul` will return information about a dog named Paul.
+  * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
+  * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
+ * The GET-request 
+   `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2016-02-29` returns a JSON containing all modified content since the 29th of February 2016.
+* Layered System
 
-   1.	Assign VM
-   2.	Clone repository
-   3.	Execute `.travis.yml` file
-   4.	Execute _PHPUnit_ tests
-   5.	Return result
 
-Generally speaking, CI is a software development practice where members of a team integrate their work frequently. Software integration refers to the practice of combining individually tested software components into an integrated whole. Each integration will then be verified by building the project and testing the result. 
-
-How the project itself should be built is specified within the `.travis.yml` file, within our [cms-directory](https://github.com/Integreat/cms/). This, among other things, includes the specification of the programming language in use, dependency installation, as well as webserver (_Apache_) and database (_MySQL_) setup. If not stated differently, _Travis CI_ will assume _PHPUnit_ as the testing framework of choice, which is indeed the case for our project. 
 
 _Travis CI_ provides a [web interface](https://travis-ci.org/Integreat/cms/jobs/), where you can inspect the steps taken in order to build and test your `git commit`.
 
