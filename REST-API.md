@@ -57,7 +57,7 @@ It takes 4 (`callback` is part of `args`) arguments:
 * args:  By default, routes receive all arguments passed in from the request. Arguments are defined as a map in the key args for each endpoint (next to your callback option). This map uses the name of the argument of the key, with the value being a map of options for that argument. This array can contain a key for default, required, sanitize_callback and validate_callback.
 * overwrite: false by default, true means that already existing, declared routes will be overwritten.<br><br>
 
-Further information about the WP REST API can be found (here)[http://v2.wp-api.org/extending/adding/].
+Further information about the WP REST API can be found [here](http://v2.wp-api.org/extending/adding/).
 
 # 4. ig-wp-api-extension
 
