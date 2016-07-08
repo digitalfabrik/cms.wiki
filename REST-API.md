@@ -30,7 +30,7 @@ Some more words about the theory. To make it more concrete, the text contains va
     * Data is accessed using uniform methods. HTTP already comes up with GET to retrieve content, PUT/POST to push/modify content or DELETE to erase data. In the examples above, we only used GET methods.
     * The representation of a resource (data format) is independent from the resource. Depending on the preceding request, it the data format of the response can be XML, HTML, JSON, …
  * The GET-request 
-   `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2016-02-29` returns a JSON containing all modified content since the 29th of February 2016.
+   `http://vmkrcmar21.informatik.tu-muenchen.de/wordpress/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2015-01-25T09%3A27%3A49%2B0000` returns a JSON containing all modified content since the 25th of January 2016.
 * Layered System
  * Layering is kind of misleading. It is more about the separation of concerns. The REST interface hides the complexity to the client. Everything she needs to know is where to find the resource how the response representation looks like. Request processing is completely hidden to the client.<br>
 The server on the other hand, the server has no clue about the data processing on the client side.
