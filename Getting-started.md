@@ -32,7 +32,7 @@ If you are experiencing any problems, check [Troubleshooting](https://github.com
 ### Sites and Users
 After initializing the database, several sites and users exist to work with.
 
-Password for all users: `test`
+Password for all users: `asdf`
 * **Superuser**: superuser
 * **Augsburg**: augsburgmanager, augsburgtrustedorga, augsburgorga
 * **Bad Tölz**: badtoelzmanager, badtoelztrustedorga, badtoelzorga
