@@ -15,14 +15,14 @@ Set up a local Wordpress development environment
       export PATH=[Result of iii]:/path/to/your/wordpress
   5. restart apache2
 
-3. Go to the folder where you want to put the code and clone the repository: `git clone https://github.com/Integreat/cms.git wordpress`
+3. Go to the web server root directory and clone the repository into a folder called wordpress:
+`git clone https://github.com/Integreat/cms.git wordpress`
 4. Init the database
-  1. Create the database `wordpress`: `mysql -e "CREATE DATABASE wordpress;"`
+  1. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
   2. Create a user `wordpress` for your database: `mysql -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -e "FLUSH PRIVILEGES;"`
-  3. Open the `database.sql` file
-  4. Replace all occurrences of `C:\\xampp\\htdocs\\wordpress` and `C:/xampp/htdocs/wordpress` with `/your/path/to/wordpress` (e.g. `/var/www/html/wordpress`)
-  5. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
-  6. Run the file: `mysql wordpress < database.sql`
+  3. Checkout the branch database 
+  4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
+  5. Import the file into your database: `mysql -u root -p wordpress < database.sql`
 5. In your browser, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes)
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
