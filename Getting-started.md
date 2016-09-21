@@ -23,7 +23,7 @@ Set up a local Wordpress development environment
   3. Checkout the branch database in your wordpress folder (i.e. C:\XAMPP\htdocs\wordpress or /var/www/wordpress) `git checkout database`
   4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` in the database.sql with `your-domain.de`. Also modify the config.ini
   5. Import the file into your database: `mysql -u root -p wordpress < htdocs\wordpress\database.sql`
-5. In your browser, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes)
+5. If you installed composer, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes). If composer is not installed, activate all needed Wordpress plugins manually in the wordpress backend.
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
@@ -52,7 +52,7 @@ If you can't access `/wordpress` or you are being redirected to the production s
 4. If you install Wordpress into a differently named folder, replace the path entries in the wp_blogs table with your folder name.
 5. "AllowOverride" should be set to "All" for your Wordpress directory in your Apache configuration file.
 6. Also, check `/var/log/apache/error.log` for any errors (if you are on linux)
-
+7. Make sure that mod_rewrite is enabled in your apache.
 The [Better Search Replace](https://wordpress.org/plugins/better-search-replace/) plugin might also come in handy.
 
 #### The HOME or COMPOSER_HOME environment variable must be set for composer to run correctly
