@@ -21,7 +21,7 @@ Set up a local Wordpress development environment
   1. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
   2. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -e "FLUSH PRIVILEGES;"`
   3. Checkout the branch database 
-  4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
+  4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` in the database.sql with `your-domain.de`. Also modify the config.ini
   5. Import the file into your database: `mysql -u root -p wordpress < database.sql`
 5. In your browser, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes)
 
