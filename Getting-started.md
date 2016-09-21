@@ -22,7 +22,7 @@ Set up a local Wordpress development environment
   2. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
   3. Checkout the branch database in your wordpress folder (i.e. C:\XAMPP\htdocs\wordpress or /var/www/wordpress) `git checkout database`
   4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` in the database.sql with `your-domain.de`. Also modify the config.ini
-  5. Import the file into your database: `mysql -u root -p wordpress < htdocs\\wordpress\\database.sql`
+  5. Import the file into your database: `mysql -u root -p wordpress < htdocs\wordpress\database.sql`
 5. In your browser, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes)
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
