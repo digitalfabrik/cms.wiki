@@ -19,7 +19,7 @@ Set up a local Wordpress development environment
 `git clone https://github.com/Integreat/cms.git wordpress`
 4. Init the database
   1. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
-  2. Create a user `wordpress` for your database: `mysql -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -e "FLUSH PRIVILEGES;"`
+  2. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -e "FLUSH PRIVILEGES;"`
   3. Checkout the branch database 
   4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` with `your-domain.de`
   5. Import the file into your database: `mysql -u root -p wordpress < database.sql`
