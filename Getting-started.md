@@ -15,7 +15,7 @@ Set up a local Wordpress development environment
       export PATH=[Result of iii]:/path/to/your/wordpress
   5. restart apache2
 
-3. Go to the web server root directory and clone the repository into a folder called wordpress:
+3. Go to the web server root directory (i.e. C:\XAMPP\htdocs or /var/www/) and clone the repository into a folder called wordpress:
 `git clone https://github.com/Integreat/cms.git wordpress`
 4. Init the database
   1. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
