@@ -1,5 +1,6 @@
 <details> 
-  <summary>If you want to replace an existing instance, click here (otherwise skip this)</summary>
+  <summary>If you want to replace an existing instance, do the following (otherwise skip this)</summary>
+
 1. Go to My Sites > Network Admin > Websites
 2. Find the instance you want to replace and click edit (in the hover menu below the instance's address)
 3. In the Site-URL, add `-old` to the existing url, for instance `https://cms.integreat-app.de/donau-ries/` becomes `https://cms.integreat-app.de/donau-ries-old/`
