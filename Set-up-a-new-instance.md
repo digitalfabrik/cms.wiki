@@ -1,3 +1,14 @@
+<details> 
+  <summary>If you want to replace an existing instance, click here (otherwise skip this)</summary>
+1. Go to My Sites > Network Admin > Websites
+2. Find the instance you want to replace and click edit (in the hover menu below the instance's address)
+3. In the Site-URL, add `-old` to the existing url, for instance `https://cms.integreat-app.de/donau-ries/` becomes `https://cms.integreat-app.de/donau-ries-old/`
+4. Set the `Archived` attribute
+5. Save
+</details>
+
+To create a new instance:
+
 1. Go to My Sites > Network Admin > Duplication
 2. Select either `deutschland` to copy the contents from the master template or `empty` to create an empty instance (that has a ready-to-use configuration)
 3. Enter the details
