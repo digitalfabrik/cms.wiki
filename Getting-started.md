@@ -6,6 +6,13 @@
   2. MySQL user: _root_, with password _root_
   3. Wordpress user: _superuser_, password _asdf_
 4. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
+5. The following commands on a Linux host allow the VM to connect to the internet
+  # echo 1 > /proc/sys/net/ipv4/ip_forward
+  # iptables -A INPUT -i vboxnet0 -j ACCEPT
+  # iptables -t nat -A POSTROUTING -o [HOST IFACE TO INET] -j MASQUERADE
+  # iptables -A FORWARD -i vboxnet0 -j ACCEPT
+  # iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+
 
 # Set up a local Wordpress development environment
 
