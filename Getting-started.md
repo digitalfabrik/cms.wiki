@@ -18,6 +18,11 @@
 
   `# iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT`
 
+6. You need to manually add the default route on the VM and a DNS server:
+
+  `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
+  
+  `# route add default gw 192.168.56.1`
 
 # Set up a local Wordpress development environment
 
