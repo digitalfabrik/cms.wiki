@@ -1,10 +1,11 @@
 # Use VirtualBox OVA
 1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
-2. Setup internal network
+2. Set network in VM settings to _host only adapter_
 3. User names
   1. Unix User: _integreat_, with password _integreat_ (sudo rights)
   2. MySQL user: _root_, with password _root_
   3. Wordpress user: _superuser_, password _asdf_
+4. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
 
 # Set up a local Wordpress development environment
 
