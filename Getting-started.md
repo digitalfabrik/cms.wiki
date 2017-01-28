@@ -18,7 +18,7 @@
 
   `# iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT`
 
-6. You need to manually add the default route on the VM and a DNS server:
+6. On the VM you need to manually add the default route and a DNS server:
 
   `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
   
