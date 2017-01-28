@@ -1,6 +1,6 @@
 # Contents
 
-[[Getting started]] - Initial Setup <br>
+[[Run the CMS on your PC]] - for development <br>
 [[Create new Plugin]]<br>
 [[Load Balancing configuration]] - Adjust the redirect settings<br>
 [[Modification of third party code]] - Coding Guidelines<br>
