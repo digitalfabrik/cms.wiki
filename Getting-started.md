@@ -1,4 +1,12 @@
-Set up a local Wordpress development environment
+# Use VirtualBox OVA
+1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
+2. Setup internal network
+3. User names
+  1. Unix User: _integreat_, with password _integreat_ (sudo rights)
+  2. MySQL user: _root_, with password _root_
+  3. Wordpress user: _superuser_, password _asdf_
+
+# Set up a local Wordpress development environment
 
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
