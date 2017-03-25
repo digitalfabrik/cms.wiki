@@ -110,4 +110,10 @@ Now if a request comes in, Wordpress:<br><br>
 2. Executes the corresponding callback function (here: `'get_modified_content'`).<br>
 3. Creates a response with the return value of the callback function.
 
-
+# 5. ig-extras
+The ig-extras plugins hooks into the Multisites endpoint and delivers a set of variables that represent available extras for each city. The extras currently are:
+* ige-srl for Serlo
+* ige-sbt for Sprungbrett
+* ige-evts for Events
+* ige-pn for Push Notifications
+* ige-c4r for Careers 4 Refugees
