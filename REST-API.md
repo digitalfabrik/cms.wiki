@@ -117,3 +117,4 @@ The ig-extras plugins hooks into the Multisites endpoint and delivers a set of v
 * ige-evts for Events
 * ige-pn for Push Notifications
 * ige-c4r for Careers 4 Refugees
+* ige-lr for Lehrstellenradar
