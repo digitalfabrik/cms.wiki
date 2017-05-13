@@ -11,6 +11,8 @@ Representational State Transfer (REST) is a software paradigm describing the mod
 
 We use the REST paradigm for the backend API. The API allows people to retrieve data from our webserver that is running Wordpress. More particularly, a user sends a specific string to the API, which then parses the string and returns the desired value. A user could be the Integreat smartphone-app requesting the most recent contents for a specific instance like Augsburg.
 
+A good documentation of the API is available at https://maxammann.github.io/integreat-rest-api-doc/
+
 
 # 2.	REST
 Some more words about the theory. To make it more concrete, the text contains various examples that combine theory and our Integreat REST API.
