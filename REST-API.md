@@ -118,7 +118,7 @@ The ig-extras plugins hooks into the Multisites endpoint and delivers a set of v
 * ige-sbt for Sprungbrett
 ```
 {
-  "enabled": true, 
+  "enabled": 1, 
   "url": "https://www.sprungbrett-intowork.de/ajax/app-search-internships?location=augsburg"
 }
 ```
