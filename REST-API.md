@@ -116,6 +116,12 @@ Now if a request comes in, Wordpress:<br><br>
 The ig-extras plugins hooks into the Multisites endpoint and delivers a set of variables that represent available extras for each city. The extras currently are:
 * ige-srl for Serlo
 * ige-sbt for Sprungbrett
+```
+{
+  "enabled": true, 
+  "url": "https://www.sprungbrett-intowork.de/ajax/app-search-internships?location=augsburg"
+}
+```
 * ige-evts for Events
 * ige-pn for Push Notifications
 * ige-c4r for Careers 4 Refugees
