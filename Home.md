@@ -10,3 +10,4 @@
 [[WPML Features]]<br>
 [[Create or add new Plugin]]<br>
 [[REST API]]
+[[Firebase Notifications]]
