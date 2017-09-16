@@ -9,5 +9,5 @@
 [[Testing]] - Everything about testing your code<br>
 [[WPML Features]]<br>
 [[Create or add new Plugin]]<br>
-[[REST API]]
+[[REST API]]<br>
 [[Firebase Notifications]]
