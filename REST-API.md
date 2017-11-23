@@ -127,3 +127,5 @@ The ig-extras plugins hooks into the Multisites endpoint and delivers a set of v
 * ige-c4r for Careers 4 Refugees
 * ige-lr for Lehrstellenradar
 * ige-zip contains the zip code for the blog
+* ige-ilb IHK Lehrstellen Börse
+* ige-ilp IHK Praktikums Börse
