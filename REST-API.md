@@ -129,3 +129,22 @@ The ig-extras plugins hooks into the Multisites endpoint and delivers a set of v
 * ige-zip contains the zip code for the blog
 * ige-ilb IHK Lehrstellen Börse
 * ige-ilp IHK Praktikums Börse
+
+# 6. Sample Urls
+
+### Get Locations
+```
+https://web.integreat-app.de/wp-json/extensions/v1/multisites/
+```
+### Get Disclaimer
+```
+https://web.integreat-app.de/{location}/{language}/wp-json/extensions/v0/modified_content/disclaimer?since={since}
+```
+### Get Pages
+```
+https://web.integreat-app.de/{location}/{language}/wp-json/extensions/v0/modified_content/pages?since={since}
+```
+### Get Languages
+```
+https://web.integreat-app.de/{location}/de/wp-json/extensions/v0/languages/wpml
+```
