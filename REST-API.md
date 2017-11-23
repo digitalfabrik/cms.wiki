@@ -114,21 +114,25 @@ Now if a request comes in, Wordpress:<br><br>
 
 # 5. ig-extras
 The ig-extras plugins hooks into the Multisites endpoint and delivers a set of variables that represent available extras for each city. The extras currently are:
+
+* ige-evts for Events
+* ige-pn for Push Notifications
+* ige-zip contains the zip code for the blog
+
+
+### Service Integrations
 * ige-srl for Serlo
+* ige-ilb for IHK Lehrstellen Börse
+* ige-ilp for IHK Praktikums Börse
+* ige-lr for Lehrstellenradar
 * ige-sbt for Sprungbrett
 ```
+Example
 {
   "enabled": 1, 
   "url": "https://www.sprungbrett-intowork.de/ajax/app-search-internships?location=augsburg"
 }
 ```
-* ige-evts for Events
-* ige-pn for Push Notifications
-* ige-c4r for Careers 4 Refugees
-* ige-lr for Lehrstellenradar
-* ige-zip contains the zip code for the blog
-* ige-ilb IHK Lehrstellen Börse
-* ige-ilp IHK Praktikums Börse
 
 # 6. Sample Urls
 
