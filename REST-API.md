@@ -140,6 +140,34 @@ Example
 ```
 https://web.integreat-app.de/wp-json/extensions/v1/multisites/
 ```
+```
+Result
+[
+  {
+    "id":"1",
+    "name":"Integreat",
+    "icon":"https:\/\/web.integreat-app.de\/wp-content\/uploads\/2015\/10\/cropped-INTEGREAT_APP_ICON_1.jpg",
+    "cover_image":"",
+    "color":"#FFA000",
+    "path":"\/",
+    "description":"Integreat",
+    "live":false,
+    "ige-srl":"0",
+    "ige-sbt":"0",
+    "ige-evts":"0",
+    "ige-pn":"0",
+    "ige-c4r":"0",
+    "ige-lr":"0",
+    "ige-zip":"0",
+    "ige-ilb":"0",
+    "ige-ipb":"0"
+  },
+  { 
+    ...
+  }
+]
+```
+
 ### Get Disclaimer
 ```
 https://web.integreat-app.de/{location}/{language}/wp-json/extensions/v0/modified_content/disclaimer?since={since}
