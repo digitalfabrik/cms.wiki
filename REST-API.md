@@ -180,3 +180,19 @@ https://web.integreat-app.de/{location}/{language}/wp-json/extensions/v0/modifie
 ```
 https://web.integreat-app.de/{location}/de/wp-json/extensions/v0/languages/wpml
 ```
+### Get extras
+Request URL
+```
+https://web.integreat-app.de/{location}/{language}/wp-json/extensions/v0/extras/
+````
+Return
+````
+{
+    "name": [string],
+    "type": [string],
+    "enabled": [boolean],
+    "extension": {
+        "url": [string]
+    }
+}
+````
