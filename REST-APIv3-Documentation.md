@@ -189,27 +189,6 @@ Host: web.integreat-app.de
     ...
   },
   "thumbnail": String,
-  "event": {                        // only present if post is event
-    "id": Number,
-    "start_date": String,           // YYYY-MM-DD
-    "end_date": String,             // YYYY-MM-DD
-    "all_day": Boolean,
-    "start_time": String,           // HH:MM:SS local time
-    "end_time": String,             // HH:MM:SS local time
-    "recurrence_id": Number|null
-  },
-  "location": {                     // only present if post is event
-    "id": Number|null,
-    "name": String|null,
-    "address": String|null,
-    "town": String|null,
-    "state": String|null,
-    "postcode": String|null,
-    "region": String|null,
-    "country": String|null,
-    "latitude": String|null,
-    "longitude": String|null
-  },
   "hash": String             // MD5-hash of post
 }
 ````
