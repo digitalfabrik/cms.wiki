@@ -134,7 +134,10 @@ Example
 }
 ```
 
-# 6. Sample Urls
+# 6. Create PDF with mPDF
+To create a PDF, use the API call ```https://web.integreat-app.de/wp-json/ig-mpdf/v1/[BLOG_ID]/[POST_ID]```. The returned JSON contains a link to the created PDF.
+
+# 7. Sample Urls
 
 ### Get Locations
 ```
