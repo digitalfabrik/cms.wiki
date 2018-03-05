@@ -217,4 +217,4 @@ Host: web.integreat-app.de
 
 # Test API with WebApp
 To use any API URL with the WebApp, use the following JavaScript console command:
-```window.localStorage.set('api-url', '{your test api}')```
+```window.localStorage.set('api-url', 'your test api')```
