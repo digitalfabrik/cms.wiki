@@ -1,3 +1,7 @@
+***
+#  Please note:
+This API-Version is still under development. If you want to request changes or want to use it in production, please let us know.
+***
 # Locations/Multisites/Instances
 ### REQUEST
 Get all locations (both live and hidden)
