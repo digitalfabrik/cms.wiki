@@ -206,7 +206,10 @@ Host: web.integreat-app.de
     "name": String,         // name of extra
     "alias": String,        // alias of extra
     "url": String,          // url to extra
-    "post": String,         // post-values for url (if needed)
+    "post": {               // post-data (key & value pairs) for url (if needed) as json-object
+      String: String,
+      ...
+    },
     "thumbnail": String,    // url of thumbnail
   },
   ...
