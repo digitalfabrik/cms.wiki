@@ -1,6 +1,34 @@
-# Multisites/Instances/Locations
-Get all available or hidden locations
+# Locations/Multisites/Instances
 ### REQUEST
+Get all locations (both live and hidden)
+```http
+GET /wp-json/extensions/v3/sites HTTP/1.1
+Host: web.integreat-app.de
+```
+### RESPONSE
+```javascript
+[
+  {
+    "id": Number,                    // id of location
+    "name": String,                  // prefix + name of location
+    "icon": String,                  // url to icon
+    "cover_image": String,           // url to cover_image
+    "color": String,                 // hex-representation of main color (currently #FFA000)
+    "path": String,                  // path to site (without host)
+    "description": String            // description of location
+    "live": Boolean                  // determines if the location is live or hidden
+    "prefix": String|null            // prefix of location name, e.g. "Stadt"
+    "name_without_prefix": String    // location name without prefix
+    "plz": Number|null               // plz (Postleitzahl/ZIP) of location
+    "extras": Boolean                // true if at least one extra is enabled
+    "events": Boolean                // true if events are enabled
+    "push-notifications": Boolean    // true if push-notifications are enabled
+  },
+  ...
+]
+```
+### REQUEST
+Get all live or hidden sites
 ```http
 GET /wp-json/extensions/v3/sites/{live|hidden} HTTP/1.1
 Host: web.integreat-app.de
@@ -19,6 +47,7 @@ Host: web.integreat-app.de
     "prefix": String|null            // prefix of location name, e.g. "Stadt"
     "name_without_prefix": String    // location name without prefix
     "plz": Number|null               // plz (Postleitzahl/ZIP) of location
+    "extras": Boolean                // true if at least one extra is enabled
     "events": Boolean                // true if events are enabled
     "push-notifications": Boolean    // true if push-notifications are enabled
   },
@@ -62,7 +91,10 @@ Host: web.integreat-app.de
     "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
     "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
     "content": String,
-    "parent": Number,          // id of parent category
+    "parent": {
+      "id": Number,            // id of parent post
+      "url": String            // URL of parent post
+    },
     "order": Number,
     "available_languages": {
       String: {                // language code of available language
@@ -98,6 +130,7 @@ Host: web.integreat-app.de
   ...
 ]
 ```
+_Note:_ The disclaimer-endpoint will only return one post, not a list of posts.
 ### REQUEST
 Get only pages/events/disclaimer, which have been modified or deleted (send the ids and hashes of all local pages as json)
 ```http
@@ -131,7 +164,10 @@ Content-Type: application/json
       "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
       "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
       "content": String,
-      "parent": Number,          // id of parent category
+      "parent": {
+      "id": Number,              // id of parent post
+      "url": String              // URL of parent post
+    },
       "order": Number,
       "available_languages": {
         String: {                // language code of available language
@@ -184,7 +220,10 @@ Host: web.integreat-app.de
   "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
   "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
   "content": String,
-  "parent": Number,          // id of parent category
+  "parent": {
+      "id": Number,          // id of parent post
+      "url": String          // URL of parent post
+    },
   "order": Number,
   "available_languages": {
     String: {                // language code of available language
@@ -196,6 +235,76 @@ Host: web.integreat-app.de
   "thumbnail": String,
   "hash": String             // MD5-hash of post
 }
+````
+# Children of a Post
+### REQUEST
+Get all (direct) children of a post by id or url (only one of both parameters is required)
+```http
+GET /{site}/{language}/wp-json/extensions/v3/children?id={id}&url={url} HTTP/1.1
+Host: web.integreat-app.de
+````
+### RESPONSE
+````javascript
+[
+  {
+    "id": Number,
+    "url": String,
+    "title": String,
+    "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
+    "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
+    "content": String,
+    "parent": {
+        "id": Number,          // id of parent post
+        "url": String          // URL of parent post
+    },
+    "order": Number,
+    "available_languages": {
+      String: {                // language code of available language
+        "id": Number,          // id of translated post
+        "url": String          // url of translated post
+      },
+      ...
+    },
+    "thumbnail": String,
+    "hash": String             // MD5-hash of post
+  },
+  ...
+]
+````
+# Parents of a Post
+### REQUEST
+Get all (up to the root-page) parents of a post by id or url (only one of both parameters is required)
+```http
+GET /{site}/{language}/wp-json/extensions/v3/parents?id={id}&url={url} HTTP/1.1
+Host: web.integreat-app.de
+````
+### RESPONSE
+````javascript
+[
+  {
+    "id": Number,
+    "url": String,
+    "title": String,
+    "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
+    "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
+    "content": String,
+    "parent": {
+        "id": Number,          // id of parent post
+        "url": String          // URL of parent post
+    },
+    "order": Number,
+    "available_languages": {
+      String: {                // language code of available language
+        "id": Number,          // id of translated post
+        "url": String          // url of translated post
+      },
+      ...
+    },
+    "thumbnail": String,
+    "hash": String             // MD5-hash of post
+  },
+  ...
+]
 ````
 # Extras
 Get all enabled extras for a specific location
@@ -220,7 +329,6 @@ Host: web.integreat-app.de
   ...
 ]
 ````
-
 # Test API with WebApp
 To use any API URL with the WebApp, use the following JavaScript console command:
 ```window.localStorage.set('api-url', 'your test api url')```
