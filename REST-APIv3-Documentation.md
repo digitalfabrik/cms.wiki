@@ -193,7 +193,7 @@ Host: web.integreat-app.de
 }
 ````
 # Extras
-Get all extras for a specific location (information is retrieved from one backend-option, so some fields may be missing)
+Get all enabled extras for a specific location
 ### REQUEST
 ```http
 GET /{site}/{language}/wp-json/extensions/v3/extras HTTP/1.1
@@ -203,13 +203,11 @@ Host: web.integreat-app.de
 ````javascript
 [
   {
-    "alias": String,
-    "name": String,
-    "type": String,
-    "enabled": Boolean,
-    "extension": {
-      "url": String
-    }
+    "name": String,         // name of extra
+    "alias": String,        // alias of extra
+    "url": String,          // url to extra
+    "post": String,         // post-values for url (if needed)
+    "thumbnail": String,    // url of thumbnail
   },
   ...
 ]
