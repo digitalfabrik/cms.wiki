@@ -9,13 +9,18 @@ Host: web.integreat-app.de
 ```javascript
 [
   {
-    "id": Number,
-    "name": String,
-    "icon": String,           // url to icon
-    "cover_image": String,    // url to cover_image
-    "color": String,          // hex-representation of main color (currently #FFA000)
-    "path": String,           // path to site (without host)
-    "description": String     // usually the same as "name"
+    "id": Number,                    // id of location
+    "name": String,                  // prefix + name of location
+    "icon": String,                  // url to icon
+    "cover_image": String,           // url to cover_image
+    "color": String,                 // hex-representation of main color (currently #FFA000)
+    "path": String,                  // path to site (without host)
+    "description": String            // usually the same as "name"
+    "prefix": String|null            // prefix of location name, e.g. "Stadt"
+    "name_without_prefix": String    // location name without prefix
+    "plz": Number|null               // plz (Postleitzahl/ZIP) of location
+    "events": Boolean                // true if events are enabled
+    "push-notifications": Boolean    // true if push-notifications are enabled
   },
   ...
 ]
@@ -209,7 +214,7 @@ Host: web.integreat-app.de
     "post": {               // post-data (key & value pairs) for url (if needed) as json-object
       String: String,
       ...
-    },
+    }|null,
     "thumbnail": String,    // url of thumbnail
   },
   ...
