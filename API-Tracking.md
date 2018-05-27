@@ -9,7 +9,7 @@ A default auth token and Piwik page ID can be configured in the config.ini to en
 3. Copy the auth token of the new user
 4. Go into the CMS and activate WP-Piwik for one specific blog
 5. Go to the WP Piwik settings and add the Piwik URL and Auth token and deselect "Auto config"
-6. done
+6. Save with correctly selected Piwik site.
 
 # Deactivate Tracking for Blog
 
