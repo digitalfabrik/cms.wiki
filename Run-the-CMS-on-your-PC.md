@@ -26,11 +26,14 @@
 
 # Use VirtualBox OVA on Windows
 
+Warning: this setup exposes the VM to the local network!
+
 1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
 2. Set network in VM settings to _Bridged Adapter_
 3. Start VM and check for ip address with ```ip a```.
 4. On the Windows host, open ```notepad.exe``` as Administrator and open ```c:\Windows\System32\Drivers\etc\hosts```
 5. Add a new line ```IP_ADDR integreat``` and replace IP_ADDR with the previously obtained IP, for example ```192.168.0.113 integreat```
+6. Use Putty to connect to host ```integreat``` with user ```integreat``` and password ```integreat```. If the LAN uses a captive portal, use the command line browser ```w3m``` to log in.
 
 # Set up a local Wordpress development environment
 
