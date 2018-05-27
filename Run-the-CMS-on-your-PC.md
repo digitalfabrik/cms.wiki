@@ -1,4 +1,4 @@
-# Use VirtualBox OVA
+# Use VirtualBox OVA on Linux
 1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
 2. Set network in VM settings to _host only adapter_
 3. User names
@@ -23,6 +23,14 @@
   `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
   
   `# route add default gw 192.168.56.1`
+
+# Use VirtualBox OVA on Windows
+
+1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
+2. Set network in VM settings to _Bridged Adapter_
+3. Start VM and check for ip address with ```ip a```.
+4. On the Windows host, open ```notepad.exe``` as Administrator and open ```c:\Windows\System32\Drivers\etc\hosts```
+5. Add a new line ```IP_ADDR integreat``` and replace IP_ADDR with the previously obtained IP, for example ```192.168.0.113 integreat```
 
 # Set up a local Wordpress development environment
 
