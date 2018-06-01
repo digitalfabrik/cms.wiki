@@ -333,6 +333,62 @@ Host: web.integreat-app.de
   ...
 ]
 ````
+# Feedback
+Post Feedback about a page, event, disclaimer, extra or search result
+##  Page/Event/Disclaimer
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "id": Number|null,        // if of the page/event you want to comment on (either id or url is required)
+    "url": String|null,       // url of the page/event you want to comment on (either id or url is required)
+    "comment": String,        // your message (required)
+    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+  },
+  ...
+]
+````
+##  Extra
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/extra HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "extra": String,          // name of the extra you want to comment on (required)
+    "url": String,            // url of the extra you want to comment on (required)
+    "comment": String,        // your message (required)
+    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+  },
+  ...
+]
+````
+##  Search
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/search HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "query": String,          // query string of the search you want to comment on (required)
+    "url": String,            // url to the search results (required)
+    "comment": String,        // your message (required)
+    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+  },
+  ...
+]
+````
 # Test API with WebApp
 To use any API URL with the WebApp, use the following JavaScript console command:
 ```window.localStorage.set('api-url', 'your test api url')```
