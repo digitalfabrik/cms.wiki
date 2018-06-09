@@ -1,7 +1,3 @@
-***
-#  Please note:
-This API-Version is still under development. If you want to request changes or want to use it in production, please let us know.
-***
 # Locations/Multisites/Instances
 ### REQUEST
 Get all locations (both live and hidden)
@@ -334,8 +330,8 @@ Host: web.integreat-app.de
 ]
 ````
 # Feedback
-Post Feedback about a page, event, disclaimer, extra or search result
 ##  Page/Event/Disclaimer
+Feedback about a single page, event or disclaimer
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback HTTP/1.1
@@ -345,15 +341,16 @@ Content-Type: application/json
 ````javascript
 [
   {
-    "id": Number|null,        // if of the page/event you want to comment on (either id or url is required)
-    "url": String|null,       // url of the page/event you want to comment on (either id or url is required)
-    "comment": String,        // your message (required)
-    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+    "id": Number|null,             // if of the page/event (either id or url is required)
+    "permalink": String|null,      // permalink of the page/event (either id or url is required)
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
   },
   ...
 ]
 ````
 ##  Extra
+Feedback to a specific extra
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/extra HTTP/1.1
@@ -363,15 +360,15 @@ Content-Type: application/json
 ````javascript
 [
   {
-    "extra": String,          // name of the extra you want to comment on (required)
-    "url": String,            // url of the extra you want to comment on (required)
-    "comment": String,        // your message (required)
-    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+    "alias": String,               // alias of the extra you want to comment on (required)
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
   },
   ...
 ]
 ````
 ##  Search
+Feedback about a search result
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/search HTTP/1.1
@@ -381,10 +378,77 @@ Content-Type: application/json
 ````javascript
 [
   {
-    "query": String,          // query string of the search you want to comment on (required)
-    "url": String,            // url to the search results (required)
-    "comment": String,        // your message (required)
-    "rating": Number|null,    // 0 - 5 rating in .5 steps (optional)
+    "query": String,               // query string of the search you want to comment on (required)
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+  },
+  ...
+]
+````
+##  Cities
+Feedback to all available cities / about the city-list
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/cities HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+  },
+  ...
+]
+````
+##  Categories
+Feedback to the main categories of a city, e.g. which category is missing
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/categories HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+  },
+  ...
+]
+````
+##  Extras
+Feedback to all available extras, e.g. which extra is missing
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/extras HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+  },
+  ...
+]
+````
+##  Events
+Feedback to all available events, e.g. which type of events are missing
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/events HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: application/json
+````
+````javascript
+[
+  {
+    "comment": String,             // your message (either comment or rating is required)
+    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
   },
   ...
 ]
