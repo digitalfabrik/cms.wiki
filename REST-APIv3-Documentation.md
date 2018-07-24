@@ -74,11 +74,11 @@ Host: web.integreat-app.de
   ...
 ]
 ```
-# Pages/Events/Disclaimer
+# Pages/Events/Locations/Disclaimer
 ### REQUEST
-Get all pages/events/disclaimer
+Get all pages/events/locations/disclaimer
 ```http
-GET /{site}/{language}/wp-json/extensions/v3/{pages|events|disclaimer} HTTP/1.1
+GET /{site}/{language}/wp-json/extensions/v3/{pages|events|locations|disclaimer} HTTP/1.1
 Host: web.integreat-app.de
 ```
 ### RESPONSE
@@ -86,7 +86,8 @@ Host: web.integreat-app.de
 [
   {
     "id": Number,
-    "url": String,
+    "url": String,             // url to post
+    "path": String,            // path to post (url without host)
     "title": String,
     "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
     "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
@@ -113,7 +114,7 @@ Host: web.integreat-app.de
       "end_time": String,             // HH:MM:SS local time
       "recurrence_id": Number|null
     },
-    "location": {                     // only present on event-endpoint
+    "location": {                     // only present on event- or location-endpoint
       "id": Number|null,
       "name": String|null,
       "address": String|null,
@@ -158,47 +159,7 @@ Content-Type: application/json
   ],
   "changed": [
     {
-      "id": Number,
-      "url": String,
-      "title": String,
-      "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
-      "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
-      "content": String,
-      "parent": {
-      "id": Number,              // id of parent post
-      "url": String              // URL of parent post
-    },
-      "order": Number,
-      "available_languages": {
-        String: {                // language code of available language
-          "id": Number,          // id of translated post
-          "url": String          // url of translated post
-        },
-        ...
-      },
-      "thumbnail": String,
-      "event": {                        // only present on event-endpoint
-        "id": Number,
-        "start_date": String,           // YYYY-MM-DD
-        "end_date": String,             // YYYY-MM-DD
-        "all_day": Boolean,
-        "start_time": String,           // HH:MM:SS local time
-        "end_time": String,             // HH:MM:SS local time
-        "recurrence_id": Number|null
-      },
-      "location": {                     // only present on event-endpoint
-        "id": Number|null,
-        "name": String|null,
-        "address": String|null,
-        "town": String|null,
-        "state": String|null,
-        "postcode": String|null,
-        "region": String|null,
-        "country": String|null,
-        "latitude": String|null,
-        "longitude": String|null
-      },
-      "hash": String             // MD5-hash of post
+    ... (see GET-request above for details to the parameters of a post)
     },
     ...
   ]
@@ -214,26 +175,7 @@ Host: web.integreat-app.de
 ### RESPONSE
 ````javascript
 {
-  "id": Number,
-  "url": String,
-  "title": String,
-  "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
-  "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
-  "content": String,
-  "parent": {
-      "id": Number,          // id of parent post
-      "url": String          // URL of parent post
-    },
-  "order": Number,
-  "available_languages": {
-    String: {                // language code of available language
-      "id": Number,          // id of translated post
-      "url": String          // url of translated post
-    },
-    ...
-  },
-  "thumbnail": String,
-  "hash": String             // MD5-hash of post
+    ... (see request above for details to the parameters of a post)
 }
 ````
 # Children of a Post
@@ -247,26 +189,7 @@ Host: web.integreat-app.de
 ````javascript
 [
   {
-    "id": Number,
-    "url": String,
-    "title": String,
-    "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
-    "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
-    "content": String,
-    "parent": {
-        "id": Number,          // id of parent post
-        "url": String          // URL of parent post
-    },
-    "order": Number,
-    "available_languages": {
-      String: {                // language code of available language
-        "id": Number,          // id of translated post
-        "url": String          // url of translated post
-      },
-      ...
-    },
-    "thumbnail": String,
-    "hash": String             // MD5-hash of post
+    ... (see request above for details to the parameters of a post)
   },
   ...
 ]
@@ -282,26 +205,7 @@ Host: web.integreat-app.de
 ````javascript
 [
   {
-    "id": Number,
-    "url": String,
-    "title": String,
-    "modified_gmt": String,    // date and time of the last modification ("YYYY-MM-DD HH:MM:SS")
-    "excerpt": String,         // post summary (usually the first paragraph of the content without html tags)
-    "content": String,
-    "parent": {
-        "id": Number,          // id of parent post
-        "url": String          // URL of parent post
-    },
-    "order": Number,
-    "available_languages": {
-      String: {                // language code of available language
-        "id": Number,          // id of translated post
-        "url": String          // url of translated post
-      },
-      ...
-    },
-    "thumbnail": String,
-    "hash": String             // MD5-hash of post
+    ... (see request above for details to the parameters of a post)
   },
   ...
 ]
