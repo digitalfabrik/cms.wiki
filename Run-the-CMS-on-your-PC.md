@@ -1,5 +1,5 @@
 # Use VirtualBox OVA on Linux
-1. Download the appliance at https://download.integreat-app.de/development/Integreat.ova
+1. Download the appliance at https://download.integreat-app.de/development/integreat2018.ova
 2. Set network in VM settings to _host only adapter_
 3. User names
   1. Unix User: _integreat_, with password _integreat_ (sudo rights)
