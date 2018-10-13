@@ -359,4 +359,4 @@ Content-Type: application/json
 ````
 # Test API with WebApp
 To use any API URL with the WebApp, use the following JavaScript console command:
-```window.localStorage.set('api-url', 'your test api url')```
+```window.localStorage.setItem('api-url', 'your test api url')```
