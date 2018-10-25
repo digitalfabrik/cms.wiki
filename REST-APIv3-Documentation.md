@@ -357,9 +357,9 @@ Content-Type: application/json
   ...
 ]
 ````
-##  Firebase Messages
+#  Firebase Messages
 Retrieve messages that were sent with Google Firebase Cloud Messaging.
-### REQUEST
+## REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/fcm?to={topic} HTTP/1.1
 Host: web.integreat-app.de
