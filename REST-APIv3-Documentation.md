@@ -359,6 +359,9 @@ Content-Type: application/json
 ````
 #  Firebase Messages
 Retrieve messages that were sent with Google Firebase Cloud Messaging.
+
+The topic for FCM messages is in the format ```/topics/{blog-id}-{language-code}-{channel}```
+
 ## Get channels for site
 ```http
 GET /{site}/{language}/wp-json/extensions/v3/fcm-channels HTTP/1.1
