@@ -362,17 +362,6 @@ Retrieve messages that were sent with Google Firebase Cloud Messaging.
 
 The topic for FCM messages is in the format ```/topics/{blog-id}-{language-code}-{channel}```
 
-## Get channels for site
-```http
-GET /{site}/{language}/wp-json/extensions/v3/fcm-channels HTTP/1.1
-Host: web.integreat-app.de
-Content-Type: application/json
-````
-````javascript
-[
-  "channel1", "channel2", ...
-]
-````
 ## Get messages (for channel)
 Without the channel variable, messages for all channels will be included.
 ```http
