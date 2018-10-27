@@ -371,7 +371,7 @@ Content-Type: application/json
 ]
 ````
 ## Get messages for channel
-Without the channel variable, 
+Without the channel variable, messages for all channels will be included.
 ```http
 GET /{site}/{language}/wp-json/extensions/v3/fcm?channel={channel} HTTP/1.1
 Host: web.integreat-app.de
