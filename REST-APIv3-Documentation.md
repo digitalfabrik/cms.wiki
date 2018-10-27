@@ -373,7 +373,7 @@ Content-Type: application/json
   "channel1", "channel2", ...
 ]
 ````
-## Get messages for channel
+## Get messages (for channel)
 Without the channel variable, messages for all channels will be included.
 ```http
 GET /{site}/{language}/wp-json/extensions/v3/fcm?channel={channel} HTTP/1.1
