@@ -1,12 +1,13 @@
 # Use VirtualBox OVA on Linux
-1. Download the appliance at https://download.integreat-app.de/development/integreat2018.ova
-2. Set network in VM settings to _host only adapter_
-3. User names
+1. Go to File > Host Network Manager. Create a new network named vboxnet0 with the IP address 192.168.56.1.
+2. Download the appliance at https://download.integreat-app.de/development/integreat2018.ova
+3. Set network in VM settings to _host only adapter_ in vboxnet0
+4. User names
   1. Unix User: _integreat_, with password _integreat_ (sudo rights)
   2. MySQL user: _root_, with password _root_
   3. Wordpress user: _superuser_, password _asdf_
-4. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
-5. The following commands on a Linux host allow the VM to connect to the internet
+5. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
+6. The following commands on a Linux host allow the VM to connect to the internet
 
   `# echo 1 > /proc/sys/net/ipv4/ip_forward`
 
@@ -18,11 +19,11 @@
 
   `# iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT`
 
-6. Make the VM reachable with the DNS name ```integreat```
+7. Make the VM reachable with the DNS name ```integreat```
 
   `# echo "192.168.56.1      integreat" >> /etc/hosts`
 
-6. On the VM you need to manually add the default route and a DNS server:
+7. On the VM you need to manually add the default route and a DNS server:
 
   `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
   
