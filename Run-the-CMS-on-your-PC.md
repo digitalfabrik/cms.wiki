@@ -18,6 +18,10 @@
 
   `# iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT`
 
+6. Make the VM reachable with the DNS name ```integreat```
+
+  `# echo "192.168.56.1      integreat" >> /etc/hosts`
+
 6. On the VM you need to manually add the default route and a DNS server:
 
   `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
