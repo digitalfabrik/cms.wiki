@@ -6,7 +6,7 @@
 
     1. Unix User: _integreat_, with password _integreat_ (sudo rights)
     2. MySQL user: _root_, with password _root_
-    3. Wordpress user: _superuser_, password _asdf_
+    3. Wordpress user: _superadmin_, password _asdf_
 
 5. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
 6. The following commands on a Linux host allow the VM to connect to the internet
@@ -23,7 +23,7 @@
 
 7. Make the VM reachable with the DNS name ```integreat```
 
-  `# echo "192.168.56.1      integreat" >> /etc/hosts`
+  `# echo "192.168.56.100      integreat" >> /etc/hosts`
 
 8. On the VM you need to manually add the default route and a DNS server:
 
