@@ -15,14 +15,22 @@ Host: web.integreat-app.de
     "cover_image": String,           // url to cover_image
     "color": String,                 // hex-representation of main color (currently #FFA000)
     "path": String,                  // path to site (without host)
-    "description": String            // description of location
-    "live": Boolean                  // determines if the location is live or hidden
-    "prefix": String|null            // prefix of location name, e.g. "Stadt"
-    "name_without_prefix": String    // location name without prefix
-    "plz": Number|null               // plz (Postleitzahl/ZIP) of location
-    "extras": Boolean                // true if at least one extra is enabled
-    "events": Boolean                // true if events are enabled
-    "push-notifications": Boolean    // true if push-notifications are enabled
+    "description": String,           // description of location
+    "live": Boolean,                 // determines if the location is live or hidden
+    "prefix": String|null,           // prefix of location name, e.g. "Stadt"
+    "name_without_prefix": String,   // location name without prefix
+    "plz": Number|null,              // plz (Postleitzahl/ZIP) of location
+    "extras": Boolean,               // true if at least one extra is enabled
+    "events": Boolean,               // true if events are enabled
+    "push-notifications": Boolean,   // true if push-notifications are enabled
+    "longitude": float,              // longitude of the geographic center of the city/county
+    "latitude": float,               // latitude of the geographic center of the city/county
+    "aliases": {
+        "alias1": {                  // name of a city alias (smaller municipality within a county)
+            "long": float,           // longitude of the geographic center of the city/county alias
+            "lat": float,            // latitude of the geographic center of the city/county alias
+        }
+    }
   },
   ...
 ]
