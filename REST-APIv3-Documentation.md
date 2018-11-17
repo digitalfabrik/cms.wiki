@@ -31,7 +31,7 @@ Host: web.integreat-app.de
             "lat": float,            // latitude of the geographic center of the city/county alias
         },
         ...
-    }
+     }
   },
   ...
 ]
