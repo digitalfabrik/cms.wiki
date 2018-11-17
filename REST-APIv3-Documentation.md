@@ -23,8 +23,8 @@ Host: web.integreat-app.de
     "extras": Boolean,               // true if at least one extra is enabled
     "events": Boolean,               // true if events are enabled
     "push-notifications": Boolean,   // true if push-notifications are enabled
-    "longitude": float|null,         // longitude of the geographic center of the city/county
-    "latitude": float|null,          // latitude of the geographic center of the city/county
+    "longitude": Float|null,         // longitude of the geographic center of the city/county
+    "latitude": Float|null,          // latitude of the geographic center of the city/county
     "aliases": {                     // value can also be NULL
         "alias1": {                  // name of a city alias (smaller municipality within a county)
             "long": double,          // longitude of the geographic center of the city/county alias
