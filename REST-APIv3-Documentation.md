@@ -27,8 +27,8 @@ Host: web.integreat-app.de
     "latitude": float,               // latitude of the geographic center of the city/county
     "aliases": {
         "alias1": {                  // name of a city alias (smaller municipality within a county)
-            "long": float,           // longitude of the geographic center of the city/county alias
-            "lat": float,            // latitude of the geographic center of the city/county alias
+            "long": double,           // longitude of the geographic center of the city/county alias
+            "lat": double,            // latitude of the geographic center of the city/county alias
         },
         ...
      }
