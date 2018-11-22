@@ -43,7 +43,7 @@ Warning: this setup exposes the VM to the local network!
 5. Add a new line ```IP_ADDR integreat``` and replace IP_ADDR with the previously obtained IP, for example ```192.168.0.113 integreat```
 6. Use Putty to connect to host ```integreat``` with user ```integreat``` and password ```integreat```. If the LAN uses a captive portal, use the command line browser ```w3m``` to log in.
 
-# Set up a local Wordpress development environment
+# Installing Wordpress manually
 
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org)
