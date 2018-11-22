@@ -63,7 +63,7 @@ Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
 If you are experiencing any problems, check [Troubleshooting](https://github.com/Integreat/cms/wiki/Wordpress-local/#troubleshooting) section below
 
-### Sites and Users
+## Sites and Users
 After initializing the database, several sites and users exist to work with.
 
 Password for all users: `asdf`
@@ -77,7 +77,7 @@ Database: user wordpress, pass dummy
 Note: there might be inconsistencies in the database, please resolve them or create an issue if you find any.
 
 
-### Troubleshooting
+## Troubleshooting
 If you can't access `/wordpress` or you are being redirected to the production server, check the following:
 
 1. The multisite-domain in the wp-config.php must point to localhost: `define('DOMAIN_CURRENT_SITE', 'localhost');`
