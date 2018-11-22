@@ -47,15 +47,16 @@ Warning: this setup exposes the VM to the local network!
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org)
 2. Install the modules php-curl, php-gd, php-xml, php-json, php-readline, php-imagick, php-mbstring.
-2. Enable mod_headers, mod_rewrite for Apache2.
-3. Go to the web server root directory (i.e. C:\XAMPP\htdocs or /var/www/) and clone the repository:
+3. Enable mod_headers, mod_rewrite for Apache2.
+4. Go to the web server root directory (i.e. C:\XAMPP\htdocs or /var/www/) and clone the repository:
 `git clone https://github.com/Integreat/cms.git wordpress`
-3. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
-4. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
-5. Import the ```database.sql```: Switch to the newly created database with ```USE wordpress```, then import the database dump ```source database.sql```. When finished, quit the MySQL client.
-6. Adapt all configuration files to your server settins: Change the path in the `.htaccess` file and the SQL server credentials in the `config.ini`.
-7. Migrate the domain if required: change the `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD` and `REPL_DOMAIN_OLD` constants in the `migrate-database.php` script and execute it with `php migrate-database.php`.
-8. Verify that you are using the correct domain name and path in the SQL database (tables `wp_blogs`, `wp_options` and `wp_X_options`), `config.ini` and `.htaccess`.
+5. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
+6. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
+7. Import the ```database.sql```: Switch to the newly created database with ```USE wordpress```, then import the database dump ```source database.sql```. When finished, quit the MySQL client.
+8. Adapt all configuration files to your server settins: Change the path in the `.htaccess` file and the SQL server credentials in the `config.ini`.
+9. Migrate the domain if required: change the `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD` and `REPL_DOMAIN_OLD` constants in the `migrate-database.php` script and execute it with `php migrate-database.php`.
+10. Verify that you are using the correct domain name and path in the SQL database (tables `wp_blogs`, `wp_options` and `wp_X_options`), `config.ini` and `.htaccess`.
+11. If you're using the API with a web app served on another domain, don't for get to set the CORS headers.
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
