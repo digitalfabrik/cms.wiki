@@ -11,25 +11,26 @@
 5. Use the hosts file of your VM host to point the domain _integreat_ to the VM IP
 6. The following commands on a Linux host allow the VM to connect to the internet
 
-  `# echo 1 > /proc/sys/net/ipv4/ip_forward`
-
-  `# iptables -A INPUT -i vboxnet0 -j ACCEPT`
-
-  `# iptables -t nat -A POSTROUTING -o [HOST IFACE TO INET] -j MASQUERADE`
-
-  `# iptables -A FORWARD -i vboxnet0 -j ACCEPT`
-
-  `# iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT`
+   ```
+   echo 1 > /proc/sys/net/ipv4/ip_forward
+   iptables -A INPUT -i vboxnet0 -j ACCEPT
+   iptables -t nat -A POSTROUTING -o [HOST IFACE TO INET] -j MASQUERADE
+   iptables -A FORWARD -i vboxnet0 -j ACCEPT
+   iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+   ```
 
 7. Make the VM reachable with the DNS name ```integreat```
 
-  `# echo "192.168.56.100      integreat" >> /etc/hosts`
+   ```
+   echo "192.168.56.100      integreat" >> /etc/hosts
+   ```
 
 8. On the VM you need to manually add the default route and a DNS server:
 
-  `# echo "nameserver 8.8.8.8" > /etc/resolv.conf`
-  
-  `# route add default gw 192.168.56.1`
+   ```
+   echo "nameserver 8.8.8.8" > /etc/resolv.conf
+   route add default gw 192.168.56.1
+   ```
 
 # Use VirtualBox OVA on Windows
 
