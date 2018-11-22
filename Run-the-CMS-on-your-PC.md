@@ -46,28 +46,14 @@ Warning: this setup exposes the VM to the local network!
 
 ## Initial Installation
 1. [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04), on Windows use e.g. [XAMPP](www.apachefriends.org) (you don't need to install WordPress in this step, it will automatically be available by following the next steps)
-2. Optional: install composer: https://getcomposer.org/download/. If you run Linux, see the Troubleshooting section regarding the `COMPOSER_HOME` variable
-  1. For Linux users:
-  2. run 
-     `$ composer.phar install`
-  3. Get PATH variable of Apache User 
-      `$ sudo -u www-data printenv PATH`
-  4. Add the following lines to /etc/apache2/envvars
-
-      export COMPOSER_HOME=false
-
-      export PATH=[Result of iii]:/path/to/your/wordpress
-  5. restart apache2
-
-3. Go to the web server root directory (i.e. C:\XAMPP\htdocs or /var/www/) and clone the repository into a folder called wordpress:
+2. Go to the web server root directory (i.e. C:\XAMPP\htdocs or /var/www/) and clone the repository:
 `git clone https://github.com/Integreat/cms.git wordpress`
-4. Init the database
-  1. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
-  2. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
-  3. Checkout the branch database in your wordpress folder (i.e. C:\XAMPP\htdocs\wordpress or /var/www/wordpress) `git checkout database`
-  4. *Optional*: If you won't run wordpress on localhost, replace all occurrences of `localhost` in the database.sql with `your-domain.de`. Also modify the config.ini
-  5. Import the file into your database: `mysql -u root -p wordpress < htdocs\wordpress\database.sql`
-5. If you installed composer, go to `http://localhost/wordpress/deploy.php`. This will trigger final deployment scripts, such as dependency installation and WordPress plugin activation (note that this could take a few minutes). If composer is not installed, activate all needed Wordpress plugins manually in the wordpress backend.
+3. Checkout the branch database: `git checkout database`
+4. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
+5. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
+6. Import the ```database.sql```: Switch to the newly created database with ```USE wordpress```, then import the database dump ```source database.sql```. Then quit the MySQL client.
+7. Adapt all configuration files to your server settins: Change the path in the `.htaccess` file and the SQL server credentials in the `config.ini`.
+8. Migrate the domain if required: change the `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD` and `REPL_DOMAIN_OLD` constants in the `migrate-database.php` script and execute it with `php migrate-database.php`.
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
