@@ -142,7 +142,7 @@ Host: web.integreat-app.de
 ```
 _Note:_ The disclaimer-endpoint will only return one post, not a list of posts.
 ### REQUEST
-Get only pages/events/disclaimer, which have been modified or deleted (send the ids and hashes of all local pages as json)
+Get only pages/events/disclaimer, which have been modified (includes created) or deleted (send the ids/paths and hashes of all local pages as json). Either ids or paths are required, but cannot be mixed in the same request.
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/{pages|events|disclaimer} HTTP/1.1
 Host: web.integreat-app.de
@@ -151,7 +151,7 @@ Content-Type: application/json
 ```javascript
 [
   {
-    "id": Number,
+    "id": Number | "path": String,
     "hash": String
   },
   ...
@@ -162,7 +162,7 @@ Content-Type: application/json
 {
   "deleted": [
     {
-      "id": Number
+      "id": Number | "path": String
     },
     ...
   ],
