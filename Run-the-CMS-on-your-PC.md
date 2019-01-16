@@ -67,6 +67,7 @@ If you are experiencing any problems, check [Troubleshooting](https://github.com
 After initializing the database, the following accounts exists:
 
 Wordpress: user superadmin, pass asdf
+
 Database: user wordpress, pass dummy
 
 Note: there might be inconsistencies in the database, please resolve them or create an issue if you find any.
