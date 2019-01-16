@@ -53,7 +53,7 @@ Warning: this setup exposes the VM to the local network!
 `git clone https://github.com/Integreat/cms.git wordpress`
 5. Log in to your MySQL Server and create the database `wordpress`: `mysql -u root -p -e "CREATE DATABASE wordpress;"`
 6. Create a user `wordpress` for your database: `mysql -u root -p -e "CREATE USER wordpress@localhost IDENTIFIED BY 'dummy';" && mysql -u root -p -e "GRANT ALL PRIVILEGES ON wordpress.* TO wordpress@localhost;" && mysql -u root -p -e "FLUSH PRIVILEGES;"`
-7. Import the ```database.sql```: Switch to the newly created database with ```USE wordpress```, then import the database dump ```source database.sql```. When finished, quit the MySQL client.
+7. Download the most recent database version [here](https://download.integreat-app.de/development/). Import the ```database.sql```: Switch to the newly created database with ```USE wordpress```, then import the database dump ```source database.sql```. When finished, quit the MySQL client.
 8. Adapt all configuration files to your server settins: Change the path in the `.htaccess` file and the SQL server credentials in the `config.ini`.
 9. Migrate the domain if required: change the `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD` and `REPL_DOMAIN_OLD` constants in the `migrate-database.php` script and execute it with `php migrate-database.php`.
 10. Verify that you are using the correct domain name and path in the SQL database (tables `wp_blogs`, `wp_options` and `wp_X_options`), `config.ini` and `.htaccess`.
@@ -64,18 +64,12 @@ Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 If you are experiencing any problems, check [Troubleshooting](https://github.com/Integreat/cms/wiki/Wordpress-local/#troubleshooting) section below
 
 ## Sites and Users
-After initializing the database, several sites and users exist to work with.
+After initializing the database, the following accounts exists:
 
-Password for all users: `asdf`
-* **Superuser**: superuser
-* **Augsburg**: augsburgmanager, augsburgtrustedorga, augsburgorga
-* **Bad Tölz**: badtoelzmanager, badtoelztrustedorga, badtoelzorga
-* **Deutschland Template**: templatemanager
-
+Wordpress: user superadmin, pass asdf
 Database: user wordpress, pass dummy
 
 Note: there might be inconsistencies in the database, please resolve them or create an issue if you find any.
-
 
 ## Troubleshooting
 If you can't access `/wordpress` or you are being redirected to the production server, check the following:
