@@ -1,0 +1,11 @@
+The rewrite rules in the .htaccess file are different than the default Wordpress file. We want to redirect all page URLs to our web app located at https://integreat.app, while resources in the wp-content/uploads and other directories should be accessible.
+
+# Test URLs
+This is a list of URLs that can be used to validate the .htaccess rules:
+
+- http://integreat/ -> 301 to https://integreat.app/
+- http://integreat/augsburg/de/wp-activate.php -> 200 OK
+- http://integreat/wp-json/extensions/v3/sites -> 200 OK
+- http://integreat/augsburg/de/ -> 301 to https://integreat.app/augsburg/de/
+- http://integreat/wp-content/uploads/sites/2/2015/10/network49-150x150.png -> 200 OK
+- http://integreat/wp-content/uploads/sites/2/2015/10/foo.png -> 404 Not Found
