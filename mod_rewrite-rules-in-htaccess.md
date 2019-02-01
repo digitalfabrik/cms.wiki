@@ -1,6 +1,6 @@
 The rewrite rules in the .htaccess file are different than the default Wordpress file. We want to redirect all page URLs to our web app located at https://integreat.app, while resources in the wp-content/uploads and other directories should be accessible.
 
-A good tool to test mod_rewrite rules is available at https://htaccess.madewithlove.be/
+A good tool to test mod_rewrite rules is available at https://htaccess.madewithlove.be/. Additionally, for debugging purposes, set change the log level in the `/etc/apache2/apache2.conf` to `LogLevel warn rewrite:trace3`.
 
 # Test URLs
 This is a list of URLs that can be used to validate the rewrite rules in the .htaccess:
