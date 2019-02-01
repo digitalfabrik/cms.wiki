@@ -11,6 +11,7 @@ This is a list of URLs that can be used to validate the .htaccess rules:
 - http://integreat/augsburg/wp-admin/ -> 200 OK
 - http://integreat/wp-includes/js/tinymce/wp-tinymce.php?c=1&ver=4800-20180716-tadv-4.7.13 -> 200 OK
 - http://integreat/augsburg/wp-includes/js/tinymce/wp-tinymce.php?c=1&ver=4800-20180716-tadv-4.7.13 -> 200 OK
+- http://integreat/augsburg/wp-includes/js/jquery/ui/button.min.js?ver=1.11.4
 - http://integreat/wp-json/extensions/v3/sites -> 200 OK
 - http://integreat/augsburg/de/ -> 301 to https://integreat.app/augsburg/de/
 - http://integreat/wp-content/uploads/sites/2/2015/10/network49-150x150.png -> 200 OK
