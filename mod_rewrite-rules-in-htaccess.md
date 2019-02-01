@@ -19,4 +19,5 @@ This is a list of URLs that can be used to validate the rewrite rules in the .ht
 - http://integreat/wp-content/uploads/sites/2/2015/10/network49-150x150.png -> 200 OK
 - http://integreat/wp-content/uploads/sites/2/2015/10/foo.png -> 404 Not Found
 - http://integreat/wp-foo/bar.php -> 404 Not Found
+- http://integreat/wp-foo.php -> 404 Not Found
 - http://integreat/augsburg/de/foo/bar -> 301 to https://integreat.app/augsburg/de/foo/bar/
