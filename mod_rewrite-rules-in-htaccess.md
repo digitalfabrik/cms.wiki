@@ -21,3 +21,4 @@ This is a list of URLs that can be used to validate the rewrite rules in the .ht
 - http://integreat/wp-foo/bar.php -> 404 Not Found
 - http://integreat/wp-foo.php -> 404 Not Found
 - http://integreat/augsburg/de/foo/bar -> 301 to https://integreat.app/augsburg/de/foo/bar/
+- http://integreat/augsburg/de/wp-json/extensions/v0/modified_content/pages?since=2015-01-25T09%3A27%3A49%2B0000 -> 200 OK
