@@ -7,8 +7,8 @@
 [[Firebase Notifications]]<br>
 
 # API Documentation
-[[REST APIv3 Documentation]]<br>
-[[Legacy API Documentation|REST API]]<br>
+[[Current API (v3)|REST APIv3 Documentation]]<br>
+[[Legacy API (v0/v1/v2)|REST API]]<br>
 
 # Other
 [[Scalability]]<br>
