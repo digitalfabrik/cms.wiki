@@ -1,8 +1,8 @@
-# Contents
+# Development
 
 [[Run the CMS on your PC]] - for development <br>
 [[Create or add new Plugin]]<br>
-[[Load Balancing configuration]] - Adjust the redirect settings<br>
+
 [[Modification of third party code]] - Coding Guidelines<br>
 [[Set up a new instance]]<br>
 [[Scalability]]<br>
