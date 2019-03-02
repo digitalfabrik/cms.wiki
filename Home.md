@@ -4,8 +4,7 @@
 [[Create or add new Plugin]]<br>
 [[Modification of third party code]] - Coding Guidelines<br>
 [[Testing]] - Everything about testing your code<br>
-[[Firebase Notifications]]
-[[Create or add new Plugin]]<br>
+[[Firebase Notifications]]<br>
 
 # API Documentation
 [[REST APIv3 Documentation]]<br>
