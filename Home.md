@@ -14,5 +14,5 @@
 # Other
 [[Scalability]]<br>
 [[WPML Features]]<br>
-[[Set up a new blog/city/region]]<br>
+[[Set up a new blog/city/region|Set up a new instance]]<br>
 
