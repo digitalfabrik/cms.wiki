@@ -390,11 +390,10 @@ Content-Type: application/json
 ]
 ````
 #  Push content
-Retrieve messages that were sent with Google Firebase Cloud Messaging.
+Push content into the Integreat CMS
 
-The topic for FCM messages is in the format ```/topics/{blog-id}-{language-code}-{channel}```
-
-## Page (for channel)
+## Page
+### Request
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/pushpage HTTP/1.1
 Host: web.integreat-app.de
@@ -407,7 +406,12 @@ Content-Type: application/json
   "token": String
 }
 ````
-
+### Response
+````
+{
+  "status": String //"success", "error", "denied"
+}
+````
 # Test API with WebApp
 To use any API URL with the WebApp, use the following JavaScript console command:
 ```window.localStorage.setItem('api-url', 'your test api url')```
