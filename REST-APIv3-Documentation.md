@@ -1,3 +1,9 @@
+# Sending the Development Header
+To prevent tracking of API calls, use the "X-Integreat-Development" header. Example:
+````
+curl -H "X-Integreat-Development: true"  https://cms.integreat-app.de/testumgebung/de/wp-json/extensions/v3/pages
+````
+
 # Locations/Multisites/Instances
 ### REQUEST
 Get all locations (both live and hidden)
