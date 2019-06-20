@@ -58,6 +58,7 @@ Warning: this setup exposes the VM to the local network!
 9. Migrate the domain if required: change the `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD`, `REPL_DOMAIN_OLD` and `REPL_DOMAIN_OLD` constants in the `migrate-database.php` script and execute it with `php migrate-database.php`.
 10. Verify that you are using the correct domain name and path in the SQL database (tables `wp_blogs`, `wp_options` and `wp_X_options`), `config.ini` and `.htaccess`.
 11. If you're using the API with a web app served on another domain, don't for get to set the CORS headers.
+12. Create the directory `wp-content/uploads/ig-mpdf-cache/tmp` in the Wordpress directory and make it writable for the webserver user.
 
 Go to `http://localhost/wordpress/wp-admin` and use one of the logins below.
 
