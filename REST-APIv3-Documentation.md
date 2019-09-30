@@ -32,7 +32,7 @@ Host: web.integreat-app.de
     "push-notifications": Boolean,   // true if push-notifications are enabled
     "longitude": Number|null,        // longitude of the geographic center of the city/county
     "latitude": Number|null,         // latitude of the geographic center of the city/county
-    "aliases": {                     // value can also be NULL
+    "aliases": null|{                     // value can also be NULL
         "alias1": {                  // name of a city alias (smaller municipality within a county)
             "longitude": Number,          // longitude of the geographic center of the city/county alias
             "latitude": Number,           // latitude of the geographic center of the city/county alias
