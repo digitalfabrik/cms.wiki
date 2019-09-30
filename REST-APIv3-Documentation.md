@@ -34,8 +34,8 @@ Host: web.integreat-app.de
     "latitude": Number|null,         // latitude of the geographic center of the city/county
     "aliases": {                     // value can also be NULL
         "alias1": {                  // name of a city alias (smaller municipality within a county)
-            "long": Number,          // longitude of the geographic center of the city/county alias
-            "lat": Number,           // latitude of the geographic center of the city/county alias
+            "longitude": Number,          // longitude of the geographic center of the city/county alias
+            "latitude": Number,           // latitude of the geographic center of the city/county alias
         },
         ...
      }
