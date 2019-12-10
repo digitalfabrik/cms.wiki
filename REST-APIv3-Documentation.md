@@ -265,6 +265,7 @@ Content-Type: application/json
     "permalink": String|null,      // permalink of the page/event (either id or url is required)
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -283,6 +284,7 @@ Content-Type: application/json
     "alias": String,               // alias of the extra you want to comment on (required)
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -301,6 +303,7 @@ Content-Type: application/json
     "query": String,               // query string of the search you want to comment on (required)
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -318,6 +321,7 @@ Content-Type: application/json
   {
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -335,6 +339,7 @@ Content-Type: application/json
   {
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -352,6 +357,7 @@ Content-Type: application/json
   {
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
@@ -369,6 +375,7 @@ Content-Type: application/json
   {
     "comment": String,             // your message (either comment or rating is required)
     "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
   },
   ...
 ]
