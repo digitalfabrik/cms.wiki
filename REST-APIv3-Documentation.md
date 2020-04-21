@@ -30,6 +30,7 @@ Host: web.integreat-app.de
     "extras": Boolean,               // true if at least one extra is enabled
     "events": Boolean,               // true if events are enabled
     "push-notifications": Boolean,   // true if push-notifications are enabled
+    "tunews": Boolean,               // true if TüNews are enabled
     "longitude": Number|null,        // longitude of the geographic center of the city/county
     "latitude": Number|null,         // latitude of the geographic center of the city/county
     "aliases": null|{                     // value can also be NULL
