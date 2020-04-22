@@ -313,7 +313,7 @@ Content-Type: application/json
 Feedback to all available cities / about the city-list
 ### REQUEST
 ```http
-POST /{site}/{language}/wp-json/extensions/v3/feedback/cities HTTP/1.1
+POST /wp-json/extensions/v3/feedback/cities HTTP/1.1
 Host: web.integreat-app.de
 Content-Type: application/json
 ````
