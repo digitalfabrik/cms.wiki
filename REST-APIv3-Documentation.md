@@ -130,7 +130,8 @@ Host: web.integreat-app.de
       "all_day": Boolean,
       "start_time": String,           // HH:MM:SS local time
       "end_time": String,             // HH:MM:SS local time
-      "recurrence_id": Number|null
+      "recurrence_id": Number|null,
+      "timezone": String              // Olson timezone or UTC manual offset
     },
     "location": {                     // only present on event- or location-endpoint
       "id": Number|null,
