@@ -253,44 +253,75 @@ Host: web.integreat-app.de
 ]
 ````
 # Feedback
-##  Page/Event/Disclaimer
-Feedback about a single page, event or disclaimer
+##  Legacy-Endpoint for Page/Event/Disclaimer
+This is a legacy endpoint. Use the endpoints for page, event, imprint page resp.
+Feedback about a single page, event or disclaimer (also called "imprint page")
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "id": Number|null,             // if of the page/event (either id or url is required)
-    "permalink": String|null,      // permalink of the page/event (either id or url is required)
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"permalink": String|null,      // permalink of the page/event (required)
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
+````
+##  Page
+Feedback about a single page
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/page HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
+````
+````javascript
+"slug": String|null,           // slug of the page (required)
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
+````
+##  Event
+Feedback about an event
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback/event HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
+````
+````javascript
+"slug": String|null,           // slug of the event (required)
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
+````
+##  Imprint Page
+Feedback about an imprint page
+### REQUEST
+```http
+POST /{site}/{language}/wp-json/extensions/v3/feedback HTTP/1.1
+Host: web.integreat-app.de
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
+````
+````javascript
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Extra
-Feedback to a specific extra
+Feedback to a specific extra (also called "offer")
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/extra HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "alias": String,               // alias of the extra you want to comment on (required)
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"alias": String,               // alias of the extra you want to comment on (required)
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Search
 Feedback about a search result
@@ -298,72 +329,52 @@ Feedback about a search result
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/search HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "query": String,               // query string of the search you want to comment on (required)
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"query": String,               // query string of the search you want to comment on (required)
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Cities
-Feedback to all available cities / about the city-list
+Feedback to all available cities/ about the city-list (also called "regions", "region list")
 ### REQUEST
 ```http
 POST /wp-json/extensions/v3/feedback/cities HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Categories
-Feedback to the main categories of a city, e.g. which category is missing
+Feedback to the main categories of a city (also called "region"), e.g. which category is missing
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/categories HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Extras
-Feedback to all available extras, e.g. which extra is missing
+Feedback to all available extras (also called "offers"), e.g. which extra is missing
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/extras HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 ##  Events
 Feedback to all available events, e.g. which type of events are missing
@@ -371,17 +382,12 @@ Feedback to all available events, e.g. which type of events are missing
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/events HTTP/1.1
 Host: web.integreat-app.de
-Content-Type: application/json
+Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-[
-  {
-    "comment": String,             // your message (either comment or rating is required)
-    "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
-    "category": String|null,       // comment category (e.g. "Inhalte" or "Technisches Feedback")
-  },
-  ...
-]
+"comment": String,             // your message (either comment or rating is required)
+"rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
+"category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
 ````
 #  Firebase Messages
 Retrieve messages that were sent with Google Firebase Cloud Messaging.
