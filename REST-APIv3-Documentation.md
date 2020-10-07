@@ -417,12 +417,12 @@ POST /{site}/{language}/wp-json/extensions/v3/pushpage HTTP/1.1
 Host: web.integreat-app.de
 Content-Type: application/json
 ````
-````JSON
-[{
+````javascript
+{
   "page_id": Integer, // The ID of the page that should be updated
   "content": String,  // The content for the page, can be HTML
   "token": String     // The token can be obtained from the push content box in the page editing GUI
-}]
+}
 ````
 ### Response
 ````
