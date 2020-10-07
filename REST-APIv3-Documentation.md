@@ -419,9 +419,9 @@ Content-Type: application/json
 ````
 ````JSON
 {
-  "page_id": Integer,
-  "content": String,
-  "token": String
+  "page_id": Integer,   # The ID of the page that should be updated
+  "content": String,    # The content for the page, can be HTML
+  "token": String       # The token can be obtained from the push content box in the page editing GUI
 }
 ````
 ### Response
