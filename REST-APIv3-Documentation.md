@@ -311,6 +311,7 @@ Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ##  Extra
 Feedback to a specific extra (also called "offer")
+**Missing info. How can the offer be chosen?**
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/{extra,offer} HTTP/1.1
