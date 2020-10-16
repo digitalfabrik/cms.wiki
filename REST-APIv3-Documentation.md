@@ -313,7 +313,7 @@ Content-Type: multipart/form-data or application/x-www-form-urlencoded
 Feedback to a specific extra (also called "offer")
 ### REQUEST
 ```http
-POST /{site}/{language}/wp-json/extensions/v3/feedback/extra HTTP/1.1
+POST /{site}/{language}/wp-json/extensions/v3/feedback/{extra,offer} HTTP/1.1
 Host: web.integreat-app.de
 Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
