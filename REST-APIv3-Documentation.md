@@ -241,7 +241,7 @@ Host: web.integreat-app.de
 [
   {
     "name": String,         // name of extra
-    "alias": String,        // alias of extra
+    "alias": String,        // alias (slug) of extra
     "url": String,          // url to extra
     "post": {               // post-data (key & value pairs) for url (if needed) as json-object
       String: String,
@@ -311,7 +311,6 @@ Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ##  Extra
 Feedback to a specific extra (also called "offer")
-**Missing info. How can the offer be chosen?**
 ### REQUEST
 ```http
 POST /{site}/{language}/wp-json/extensions/v3/feedback/{extra,offer} HTTP/1.1
@@ -319,7 +318,7 @@ Host: web.integreat-app.de
 Content-Type: multipart/form-data or application/x-www-form-urlencoded
 ````
 ````javascript
-"alias": String,               // alias of the extra you want to comment on (required)
+"alias": String,               // alias/slug of the extra you want to comment on (required)
 "comment": String,             // your message (either comment or rating is required)
 "rating": 'up'|'down'|null,    // up- or downvote (either comment or rating is required)
 "category": String|null,       // comment category ("Technisches Feedback" or null; any other string is treated like null)
