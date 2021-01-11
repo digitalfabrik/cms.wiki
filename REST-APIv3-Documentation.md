@@ -425,7 +425,7 @@ Content-Type: application/json
 ````
 ````javascript
 {
-  "page_id": Integer, // The ID of the page that should be updated
+  "page_id": Integer, // The ID of the page that should be updated, optional
   "content": String,  // The content for the page, can be HTML
   "token": String     // The token can be obtained from the push content box in the page editing GUI
 }
