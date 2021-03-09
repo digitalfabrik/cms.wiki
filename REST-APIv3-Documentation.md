@@ -444,4 +444,5 @@ window.localStorage.setItem('api-url', 'your test api url')
 for example:
 ```
 window.localStorage.setItem('api-url', 'https://cms-test.integreat-app.de');
+window.localStorage.setItem('api-url', 'https://cms-dev.integreat-app.de');
 ```
