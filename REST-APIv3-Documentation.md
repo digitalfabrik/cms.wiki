@@ -34,6 +34,7 @@ Host: web.integreat-app.de
     "tunews": Boolean,               // true if TüNews are enabled
     "longitude": Number|null,        // longitude of the geographic center of the city/county
     "latitude": Number|null,         // latitude of the geographic center of the city/county
+    "bounding_box": []|null,         // list of two coordinates
     "aliases": null|{                     // value can also be NULL
         "alias1": {                  // name of a city alias (smaller municipality within a county)
             "longitude": Number,          // longitude of the geographic center of the city/county alias
