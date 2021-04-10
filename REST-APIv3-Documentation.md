@@ -214,7 +214,7 @@ Host: web.integreat-app.de
   ...
 ]
 ````
-If `id` is not set, the root pages will be returned.
+If neither `id` nor `url` is set, the root pages will be returned.
 # Parents of a Post
 ### REQUEST
 Get all (up to the root-page) parents of a post by id or url (only one of both parameters is required)
