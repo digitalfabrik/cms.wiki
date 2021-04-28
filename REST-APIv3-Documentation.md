@@ -200,7 +200,7 @@ Host: web.integreat-app.de
 ````
 # Children of a Post
 ### REQUEST
-Get all descendants of a post by {id} or {url} (only one of both parameters is required). The default `depth` is 1, that means only direct children are returned. If more descendants are needed, the depth can be increased. If neither `id` nor `url` is provided, the root nodes will be returned.
+Get all descendants of a post by `{id}` or `{url}` (only one of both parameters is required) and the post itself. The default `depth` is 1, that means only direct children are returned. If more descendants are needed, the depth can be increased. If neither `id` nor `url` is provided, the root nodes will be returned.
 ```http
 GET /{site}/{language}/wp-json/extensions/v3/children?id={id}&url={url}&depth={integer} HTTP/1.1
 Host: web.integreat-app.de
