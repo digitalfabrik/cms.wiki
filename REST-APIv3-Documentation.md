@@ -68,7 +68,7 @@ Host: web.integreat-app.de
     "plz": Number|null               // plz (Postleitzahl/ZIP) of location
     "extras": Boolean                // true if at least one extra is enabled
     "events": Boolean                // true if events are enabled
-    "push-notifications": Boolean    // true if push-notifications are enabled
+    "push_notifications": Boolean    // true if push-notifications are enabled
   },
   ...
 ]
